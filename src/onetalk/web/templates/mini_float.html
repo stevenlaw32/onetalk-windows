@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  }
+  .container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 4px;
+    -webkit-app-region: drag;
+    background: rgba(255,255,255,0.01);
+    border-radius: 16px;
+  }
+
+  /* ── 柯基行 ── */
+  .icon-row {
+    position: relative;
+    width: 52px; height: 52px;
+    flex-shrink: 0;
+  }
+  .corgi-btn {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    border: 2px solid #e5e5ea;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+    -webkit-app-region: no-drag;
+  }
+  .corgi-btn:hover,
+  .corgi-btn.hover { border-color: #0071e3; box-shadow: 0 2px 16px rgba(0,113,227,0.25); }
+  .corgi-btn.active {
+    border-color: #ff3b30;
+    background: #fff0f0;
+    animation: miniPulse 1.2s infinite;
+  }
+  .corgi-btn.processing.effect-2 {
+    border-color: #f59e0b;
+    animation: processingPulse 0.9s ease-in-out infinite;
+  }
+  .corgi-btn.processing.effect-3 {
+    border-color: #0071e3;
+    animation: processingOrbit 0.7s linear infinite;
+  }
+  .corgi-btn.processing.effect-4 {
+    border-color: #34c759;
+    animation: processingBreathe 1.4s ease-in-out infinite;
+  }
+  @keyframes processingPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.16), 0 2px 12px rgba(0,0,0,0.15); }
+    50% { box-shadow: 0 0 0 7px rgba(245,158,11,0.34), 0 2px 16px rgba(245,158,11,0.25); }
+  }
+  @keyframes processingOrbit {
+    0% { box-shadow: 7px 0 0 -3px #0071e3, 0 2px 12px rgba(0,0,0,0.15); }
+    25% { box-shadow: 0 7px 0 -3px #0071e3, 0 2px 12px rgba(0,0,0,0.15); }
+    50% { box-shadow: -7px 0 0 -3px #0071e3, 0 2px 12px rgba(0,0,0,0.15); }
+    75% { box-shadow: 0 -7px 0 -3px #0071e3, 0 2px 12px rgba(0,0,0,0.15); }
+    100% { box-shadow: 7px 0 0 -3px #0071e3, 0 2px 12px rgba(0,0,0,0.15); }
+  }
+  @keyframes processingBreathe {
+    0%,100% { transform: scale(0.94); box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+    50% { transform: scale(1); box-shadow: 0 0 0 5px rgba(52,199,89,0.28); }
+  }
+  @keyframes miniPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,59,48,0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(255,59,48,0); }
+  }
+  .corgi-btn img { width: 36px; height: 36px; border-radius: 8px; pointer-events: none; }
+
+  .rec-dot {
+    display: none; position: absolute;
+    bottom: 2px; right: -2px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #ff3b30; border: 2px solid #fff; z-index: 2;
+  }
+  .rec-dot.show { display: block; animation: dotPulse 1s infinite; }
+  @keyframes dotPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  .restore-btn {
+    position: absolute; top: -4px; right: -4px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #f5f5f7; border: 1px solid #d1d1d6;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s; z-index: 3;
+    -webkit-app-region: no-drag;
+  }
+  .icon-row:hover .restore-btn { opacity: 1; }
+  .restore-btn:hover { background: #0071e3; border-color: #0071e3; }
+  .restore-btn:hover svg { stroke: #fff; }
+  .restore-btn svg { width: 10px; height: 10px; stroke: #86868b; stroke-width: 2.5; fill: none; }
+
+  /* ── 文本反馈条 ── */
+  .text-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 200px;
+    height: 26px;
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 0 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-4px) scaleY(0);
+    transition: all 0.25s ease;
+    -webkit-app-region: no-drag;
+  }
+  .text-bar.visible {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  .text-bar-content {
+    flex: 1;
+    font-size: 11px;
+    color: #1d1d1f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    direction: rtl;      /* 让最新文字靠右显示 */
+    text-align: left;
+  }
+  .text-bar-content.muted { color: #86868b; }
+  .text-bar-icon {
+    flex-shrink: 0;
+    width: 14px; height: 14px;
+    display: none;
+  }
+  .text-bar-icon.show { display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="icon-row">
+    <button class="corgi-btn" id="corgiBtn" onclick="">
+      <img src="/static/logo-corgi.png" alt="OneTalk">
+    </button>
+    <span class="rec-dot" id="recDot"></span>
+    <button class="restore-btn" id="restoreBtn" title="恢复窗口">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+        <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+      </svg>
+    </button>
+  </div>
+  <div class="text-bar" id="textBar">
+    <span class="text-bar-content" id="textContent"></span>
+    <svg class="text-bar-icon" id="checkIcon" viewBox="0 0 24 24" fill="none"
+         stroke="#34c759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+</div>
+
+<script src="/static/socket.io.min.js"></script>
+<script>
+const socket = io();
+const corgiBtn  = document.getElementById('corgiBtn');
+const recDot    = document.getElementById('recDot');
+const restoreBtn= document.getElementById('restoreBtn');
+const textBar   = document.getElementById('textBar');
+const textContent = document.getElementById('textContent');
+const checkIcon = document.getElementById('checkIcon');
+
+let isRecording = false;
+let pointerDown = false;
+let dragging = false;
+let pointerOrigin = null;
+
+window.setNativeBallState = function(recording, processing, style) {
+  corgiBtn.classList.toggle('active', !!recording);
+  recDot.classList.toggle('show', !!recording);
+  corgiBtn.classList.toggle('processing', !!processing);
+  corgiBtn.classList.remove('effect-2', 'effect-3', 'effect-4');
+  if (processing) corgiBtn.classList.add('effect-' + (style || 2));
+  isRecording = !!recording;
+};
+
+// 注册 sid，供 Python 原生音频回调定位 ASR session
+// 必须等 socket 连接成功后 socket.id 才有值
+let bridgeReady = false;
+function tryRegisterSid(retries) {
+  retries = retries || 0;
+  if (!window.pywebview || !socket.id) {
+    if (retries < 10) setTimeout(() => tryRegisterSid(retries + 1), 200);
+    return;
+  }
+  window.pywebview.api.register_mini_sid(socket.id);
+  bridgeReady = true;
+  console.log('[mini] sid registered:', socket.id, '(retry=' + retries + ')');
+}
+socket.on('disconnect', () => { bridgeReady = false; });
+socket.on('connect', () => { bridgeReady = false; tryRegisterSid(0); });
+if (window.pywebview) tryRegisterSid();
+else window.addEventListener('pywebviewready', tryRegisterSid);
+
+socket.on('native_recording_start', () => window.setNativeBallState(true, false, 2));
+socket.on('native_recording_stop', () => window.setNativeBallState(false, true, 2));
+socket.on('native_recording_cancel', () => window.setNativeBallState(false, false, 2));
+socket.on('native_recording_result', () => window.setNativeBallState(false, false, 2));
+socket.on('native_recording_error', () => window.setNativeBallState(false, false, 2));
+
+// Click toggles recording. Pointer movement beyond four pixels becomes a drag
+// and never triggers recording on release.
+corgiBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  pointerDown = true;
+  dragging = false;
+  pointerOrigin = { x: e.screenX, y: e.screenY };
+  corgiBtn.setPointerCapture(e.pointerId);
+});
+corgiBtn.addEventListener('pointermove', (e) => {
+  if (!pointerDown) return;
+  const distance = Math.hypot(e.screenX - pointerOrigin.x, e.screenY - pointerOrigin.y);
+  if (!dragging && distance >= 4) {
+    dragging = true;
+    if (window.pywebview) window.pywebview.api.mini_drag_begin();
+  }
+  if (dragging && window.pywebview) window.pywebview.api.mini_drag_move();
+});
+corgiBtn.addEventListener('pointerup', (e) => {
+  if (!pointerDown) return;
+  pointerDown = false;
+  corgiBtn.releasePointerCapture(e.pointerId);
+  if (dragging) {
+    if (window.pywebview) window.pywebview.api.mini_drag_end();
+  } else if (window.pywebview) {
+    window.pywebview.api.mini_toggle_recording();
+  }
+  dragging = false;
+});
+corgiBtn.addEventListener('pointercancel', () => {
+  pointerDown = false;
+  if (dragging && window.pywebview) window.pywebview.api.mini_drag_end();
+  dragging = false;
+});
+
+// 全局 hover：即使其他窗口有焦点，也要响应鼠标悬停
+corgiBtn.addEventListener('mouseenter', () => {
+  console.log('[mini] mouseenter');
+  socket.emit('mini_debug', { event: 'mouseenter on corgi', type: 'mouseenter' });
+  corgiBtn.classList.add('hover');
+});
+corgiBtn.addEventListener('mouseleave', () => {
+  console.log('[mini] mouseleave');
+  socket.emit('mini_debug', { event: 'mouseleave on corgi', type: 'mouseleave' });
+  corgiBtn.classList.remove('hover');
+});
+
+// ── 恢复窗口 ──
+restoreBtn.addEventListener('click', (e) => {
+  console.log('[mini] restore clicked');
+  e.stopPropagation();
+  if (window.pywebview) window.pywebview.api.restore_from_mini();
+});
+</script>
+</body>
+</html>

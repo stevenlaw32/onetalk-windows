@@ -1,0 +1,713 @@
+{
+ "name": "m23-native-paths-verify",
+ "log_window": [
+  "07-10 11:24:00",
+  "07-10 11:26:00"
+ ],
+ "recordings": [
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 11:24:18.276",
+   "events": [
+    {
+     "t": 528,
+     "ev": "audio_ready",
+     "detail": "0"
+    },
+    {
+     "t": 530,
+     "ev": "models",
+     "detail": "primary=aliyun/fun-asr-realtime-2026-02-28, secondary=aliyun/qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 538,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1791,
+     "ev": "secondary_ready_flush",
+     "detail": "5"
+    },
+    {
+     "t": 1802,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2002,
+     "ev": "partial",
+     "detail": "现在"
+    },
+    {
+     "t": 2196,
+     "ev": "partial",
+     "detail": "现在先"
+    },
+    {
+     "t": 2806,
+     "ev": "partial",
+     "detail": "现在先用快捷进"
+    },
+    {
+     "t": 3595,
+     "ev": "partial",
+     "detail": "现在先用快捷键录一句"
+    },
+    {
+     "t": 4103,
+     "ev": "stop"
+    },
+    {
+     "t": 4103,
+     "ev": "stop"
+    },
+    {
+     "t": 4287,
+     "ev": "partial",
+     "detail": "现在先用快捷键录一句看看效果"
+    },
+    {
+     "t": 4543,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在先用快捷键录一句，看看效果怎么样。"
+     ]
+    },
+    {
+     "t": 4543,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 4580,
+     "ev": "final",
+     "detail": "现在先用快捷键录一句，看看效果怎么样。"
+    },
+    {
+     "t": 4581,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在先用快捷键录一句，看看效果怎么样。"
+     ]
+    },
+    {
+     "t": 4581,
+     "ev": "completed"
+    },
+    {
+     "t": 4618,
+     "ev": "closed"
+    },
+    {
+     "t": 4883,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 4884,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 4884,
+     "ev": "finalize",
+     "detail": [
+      "现在先用快捷键录一句，看看效果怎么样。",
+      "现在先用快捷键录一句，看看效果怎么样。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2002,
+    "stop_ms": 4103,
+    "final_after_stop_ms": 477,
+    "completed_after_stop_ms": 478,
+    "finalize_after_stop_ms": 781,
+    "final_text": "现在先用快捷键录一句，看看效果怎么样。",
+    "finalize_texts": [
+     "现在先用快捷键录一句，看看效果怎么样。",
+     "现在先用快捷键录一句，看看效果怎么样。"
+    ]
+   }
+  },
+  {
+   "path": "miniball",
+   "start_ts": "07-10 11:24:26.727",
+   "events": [
+    {
+     "t": 477,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 479,
+     "ev": "models",
+     "detail": "primary=aliyun/fun-asr-realtime-2026-02-28, secondary=aliyun/qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 481,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1904,
+     "ev": "secondary_ready_flush",
+     "detail": "7"
+    },
+    {
+     "t": 1945,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2152,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 2344,
+     "ev": "partial",
+     "detail": "现在鼠标"
+    },
+    {
+     "t": 2944,
+     "ev": "partial",
+     "detail": "现在鼠标单击旋浮"
+    },
+    {
+     "t": 4750,
+     "ev": "final",
+     "detail": "现在鼠标单击悬浮球。"
+    },
+    {
+     "t": 4751,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在鼠标单击悬浮球。"
+     ]
+    },
+    {
+     "t": 5062,
+     "ev": "stop"
+    },
+    {
+     "t": 5268,
+     "ev": "completed"
+    },
+    {
+     "t": 5277,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在在鼠标单击悬浮球的位置，看看效果怎么样。"
+     ]
+    },
+    {
+     "t": 5277,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 5305,
+     "ev": "closed"
+    },
+    {
+     "t": 5317,
+     "ev": "drain",
+     "detail": "T+0.1s secondary stop done"
+    },
+    {
+     "t": 5622,
+     "ev": "drain",
+     "detail": "T+0.4s primary final arrived within wait window"
+    },
+    {
+     "t": 5622,
+     "ev": "drain",
+     "detail": "T+0.4s starting finalize"
+    },
+    {
+     "t": 5622,
+     "ev": "finalize",
+     "detail": [
+      "现在鼠标单击悬浮球。",
+      "现在在鼠标单击悬浮球的位置，看看效果怎么样。"
+     ]
+    },
+    {
+     "t": 11175,
+     "ev": "models",
+     "detail": "fun-asr-realtime-2026-02-28"
+    },
+    {
+     "t": 11176,
+     "ev": "secondary_start",
+     "detail": "qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 11178,
+     "ev": "primary_open"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2152,
+    "stop_ms": 5062,
+    "final_after_stop_ms": -312,
+    "completed_after_stop_ms": 206,
+    "finalize_after_stop_ms": 560,
+    "final_text": "现在鼠标单击悬浮球。",
+    "finalize_texts": [
+     "现在鼠标单击悬浮球。",
+     "现在在鼠标单击悬浮球的位置，看看效果怎么样。"
+    ]
+   }
+  },
+  {
+   "path": "lite",
+   "start_ts": "07-10 11:24:38.103",
+   "events": [
+    {
+     "t": 477,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 1008,
+     "ev": "secondary_ready_flush",
+     "detail": "3"
+    },
+    {
+     "t": 2148,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2350,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 2556,
+     "ev": "partial",
+     "detail": "用L版"
+    },
+    {
+     "t": 3154,
+     "ev": "partial",
+     "detail": "用L版ight 版的来录一句"
+    },
+    {
+     "t": 3944,
+     "ev": "partial",
+     "detail": "用 lite 版的来录一句，看看效果"
+    },
+    {
+     "t": 4748,
+     "ev": "partial",
+     "detail": "用 lite 版的来录一句，看看效果怎么样"
+    },
+    {
+     "t": 5349,
+     "ev": "partial",
+     "detail": "用 lite 版的来录一句，看看效果怎么样，好像前面的"
+    },
+    {
+     "t": 6146,
+     "ev": "partial",
+     "detail": "用 light 版的来录一句，看看效果怎么样。好像前面的现在"
+    },
+    {
+     "t": 6660,
+     "ev": "stop"
+    },
+    {
+     "t": 6829,
+     "ev": "drain_start"
+    },
+    {
+     "t": 7346,
+     "ev": "partial",
+     "detail": "用 light 版的来录一句，看看效果怎么样。好像前面的现在两个字就"
+    },
+    {
+     "t": 7665,
+     "ev": "final",
+     "detail": "用 light 版的来录一句，看看效果怎么样，好像前面的现在两个字丢掉了。"
+    },
+    {
+     "t": 7665,
+     "ev": "completed"
+    },
+    {
+     "t": 7692,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 7704,
+     "ev": "closed"
+    },
+    {
+     "t": 12813,
+     "ev": "models",
+     "detail": "fun-asr-realtime-2026-02-28"
+    },
+    {
+     "t": 12814,
+     "ev": "secondary_start",
+     "detail": "qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 12816,
+     "ev": "primary_open"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2350,
+    "stop_ms": 6660,
+    "final_after_stop_ms": 1005,
+    "completed_after_stop_ms": 1005,
+    "finalize_after_stop_ms": null,
+    "final_text": "用 light 版的来录一句，看看效果怎么样，好像前面的现在两个字丢掉了。",
+    "finalize_texts": null
+   }
+  },
+  {
+   "path": "lite",
+   "start_ts": "07-10 11:24:51.116",
+   "events": [
+    {
+     "t": 477,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 1009,
+     "ev": "secondary_ready_flush",
+     "detail": "3"
+    },
+    {
+     "t": 1945,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2152,
+     "ev": "partial",
+     "detail": "今天"
+    },
+    {
+     "t": 2354,
+     "ev": "partial",
+     "detail": "今天现在两"
+    },
+    {
+     "t": 2948,
+     "ev": "partial",
+     "detail": "今天现在两个字没有"
+    },
+    {
+     "t": 4550,
+     "ev": "final",
+     "detail": "现在两个字没有。"
+    },
+    {
+     "t": 6145,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 6348,
+     "ev": "partial",
+     "detail": "嗯嗯"
+    },
+    {
+     "t": 6544,
+     "ev": "partial",
+     "detail": "我马等你"
+    },
+    {
+     "t": 6922,
+     "ev": "stop"
+    },
+    {
+     "t": 7092,
+     "ev": "drain_start"
+    },
+    {
+     "t": 7700,
+     "ev": "partial",
+     "detail": "我马等你不显示"
+    },
+    {
+     "t": 7781,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 7831,
+     "ev": "final",
+     "detail": "罗马灯里不显示。"
+    },
+    {
+     "t": 7831,
+     "ev": "completed"
+    },
+    {
+     "t": 7865,
+     "ev": "closed"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2152,
+    "stop_ms": 6922,
+    "final_after_stop_ms": 909,
+    "completed_after_stop_ms": 909,
+    "finalize_after_stop_ms": null,
+    "final_text": "罗马灯里不显示。",
+    "finalize_texts": null
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 11:25:12.224",
+   "events": [
+    {
+     "t": 476,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 477,
+     "ev": "models",
+     "detail": "primary=aliyun/fun-asr-realtime-2026-02-28, secondary=aliyun/qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 479,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1692,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 2147,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2345,
+     "ev": "partial",
+     "detail": "是"
+    },
+    {
+     "t": 2549,
+     "ev": "partial",
+     "detail": "现在是"
+    },
+    {
+     "t": 3152,
+     "ev": "partial",
+     "detail": "现在是一下快速"
+    },
+    {
+     "t": 4748,
+     "ev": "final",
+     "detail": "现在试一下快速联络。"
+    },
+    {
+     "t": 4748,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在试一下快速联络。"
+     ]
+    },
+    {
+     "t": 5099,
+     "ev": "stop"
+    },
+    {
+     "t": 5099,
+     "ev": "stop"
+    },
+    {
+     "t": 5329,
+     "ev": "completed"
+    },
+    {
+     "t": 5359,
+     "ev": "closed"
+    },
+    {
+     "t": 5538,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在试一下快速联络，现在马上结束，再马上开始。"
+     ]
+    },
+    {
+     "t": 5539,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 5575,
+     "ev": "drain",
+     "detail": "T+0.3s secondary stop done"
+    },
+    {
+     "t": 5879,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 5879,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 5879,
+     "ev": "finalize",
+     "detail": [
+      "现在试一下快速联络。",
+      "现在试一下快速联络，现在马上结束，再马上开始。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2345,
+    "stop_ms": 5099,
+    "final_after_stop_ms": -351,
+    "completed_after_stop_ms": 230,
+    "finalize_after_stop_ms": 780,
+    "final_text": "现在试一下快速联络。",
+    "finalize_texts": [
+     "现在试一下快速联络。",
+     "现在试一下快速联络，现在马上结束，再马上开始。"
+    ]
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 11:25:18.691",
+   "events": [
+    {
+     "t": 462,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 463,
+     "ev": "models",
+     "detail": "primary=aliyun/fun-asr-realtime-2026-02-28, secondary=aliyun/qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 465,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1140,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 1680,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 2330,
+     "ev": "partial",
+     "detail": "现在"
+    },
+    {
+     "t": 2897,
+     "ev": "stop"
+    },
+    {
+     "t": 2897,
+     "ev": "stop"
+    },
+    {
+     "t": 3060,
+     "ev": "partial",
+     "detail": "现在该开始了"
+    },
+    {
+     "t": 3221,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在才开始。"
+     ]
+    },
+    {
+     "t": 3221,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 3248,
+     "ev": "final",
+     "detail": "现在该开始了。"
+    },
+    {
+     "t": 3249,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在该开始了。"
+     ]
+    },
+    {
+     "t": 3249,
+     "ev": "completed"
+    },
+    {
+     "t": 3255,
+     "ev": "drain",
+     "detail": "T+0.2s secondary stop done"
+    },
+    {
+     "t": 3285,
+     "ev": "closed"
+    },
+    {
+     "t": 3557,
+     "ev": "drain",
+     "detail": "T+0.5s primary final arrived within wait window"
+    },
+    {
+     "t": 3557,
+     "ev": "drain",
+     "detail": "T+0.5s starting finalize"
+    },
+    {
+     "t": 3557,
+     "ev": "finalize",
+     "detail": [
+      "现在该开始了。",
+      "现在才开始。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2330,
+    "stop_ms": 2897,
+    "final_after_stop_ms": 351,
+    "completed_after_stop_ms": 352,
+    "finalize_after_stop_ms": 660,
+    "final_text": "现在该开始了。",
+    "finalize_texts": [
+     "现在该开始了。",
+     "现在才开始。"
+    ]
+   }
+  }
+ ]
+}

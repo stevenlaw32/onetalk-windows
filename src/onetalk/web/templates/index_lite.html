@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneTalk</title>
+  <script src="/static/socket.io.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #86868b;
+      --accent: #0071e3;
+      --danger: #ff3b30;
+      --success: #34c759;
+      --bar-bg: #1c1c1e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* ── 顶栏 ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid #e5e5ea;
+      flex-shrink: 0;
+      -webkit-app-region: drag;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      -webkit-app-region: no-drag;
+    }
+    .header-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      -webkit-app-region: no-drag;
+    }
+    .btn-debug {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      color: var(--muted);
+      display: flex;
+      transition: all 0.2s;
+    }
+    .btn-debug:hover { color: var(--accent); background: rgba(0,113,227,0.08); }
+    .btn-debug svg { width: 18px; height: 18px; }
+    .btn-gear {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      color: var(--muted);
+      display: flex;
+      transition: all 0.2s;
+    }
+    .btn-gear:hover { color: var(--text); background: rgba(0,0,0,0.05); }
+    .btn-gear svg { width: 18px; height: 18px; }
+
+    /* 齿轮下拉菜单 */
+    .gear-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 4px;
+      background: var(--card);
+      border: 1px solid #e5e5ea;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      overflow-x: hidden;
+      overflow-y: auto;
+      z-index: 100;
+      min-width: 232px;
+      max-height: calc(100vh - 64px);
+    }
+    .gear-menu.show { display: block; }
+    .gear-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    .gear-menu-item:hover { background: #f0f0f2; }
+    .gear-menu-item + .gear-menu-item { border-top: 1px solid #f0f0f2; }
+    .gear-menu-item svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+
+    /* 弹窗模式切换控件 */
+    .seg-ctrl {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 4px 0;
+      font-size: 11px;
+      border: none;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+    .seg-btn.active { background: var(--accent); color: #fff; }
+
+    /* ── 状态指示 ── */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .status-dot.listening {
+      background: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* ── 主输出区 ── */
+    .output-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px 8px;
+      min-height: 0;
+    }
+    .output-card {
+      flex: 1;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid #f0f0f2;
+      flex-shrink: 0;
+    }
+    .output-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .output-label .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .btn-copy {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      color: var(--muted);
+      display: flex;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover { color: var(--accent); background: rgba(0,122,255,0.08); }
+    .btn-copy svg { width: 14px; height: 14px; }
+
+    .output-body {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .output-body .placeholder {
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      width: 80%;
+    }
+    .output-text {
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-all;
+      outline: none;
+    }
+    .output-text[contenteditable="true"]:focus {
+      background: rgba(0,113,227,0.03);
+      border-radius: 6px;
+      padding: 6px;
+      margin: -6px;
+    }
+    .streaming {
+      color: var(--muted);
+      border-right: 2px solid var(--accent);
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 0%,100%{border-color:var(--accent)} 50%{border-color:transparent} }
+
+    /* LLM spinner */
+    .llm-loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .llm-loading .spinner {
+      width: 24px; height: 24px;
+      border: 3px solid #e0e0e2;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to{transform:rotate(360deg)} }
+
+    .output-footer {
+      padding: 6px 14px 10px;
+      border-top: 1px solid #f0f0f2;
+      display: none;
+      flex-shrink: 0;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-clear {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+    .btn-clear:hover { color: var(--danger); }
+    .btn-confirm-edit {
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-confirm-edit:hover { background: #005ecb; }
+    .btn-confirm-edit:active { transform: scale(0.96); }
+
+    /* ── 桌面增强：按住说话 + 辅助功能 ── */
+    .hold-talk-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: rgba(0,113,227,0.06);
+      color: var(--accent);
+      cursor: pointer;
+      display: none; /* 仅桌面模式显示 */
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .hold-talk-btn:hover { background: rgba(0,113,227,0.12); }
+    .hold-talk-btn:active, .hold-talk-btn.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+      transform: scale(1.08);
+    }
+    .hold-talk-btn svg { width: 20px; height: 20px; pointer-events: none; }
+    .hold-talk-btn.active { animation: holdPulse 1.2s infinite; }
+    @keyframes holdPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,59,48,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(255,59,48,0); }
+    }
+    .btn-accessibility {
+      background: none; border: none; cursor: pointer;
+      padding: 4px; border-radius: 6px; color: var(--muted);
+      display: none; /* 仅桌面模式显示 */
+      align-items: center; transition: all 0.2s;
+    }
+    .btn-accessibility:hover { color: var(--accent); background: rgba(0,113,227,0.08); }
+    .btn-accessibility svg { width: 14px; height: 14px; }
+    .btn-mini {
+      background: none; border: none; cursor: pointer;
+      padding: 6px; border-radius: 8px; color: var(--muted);
+      display: none; /* 仅桌面模式 */
+      align-items: center; transition: all 0.2s;
+    }
+    .btn-mini:hover { color: var(--accent); background: rgba(0,113,227,0.08); }
+    .btn-mini svg { width: 18px; height: 18px; }
+    .hotkey-hint {
+      font-size: 11px; color: var(--muted); display: none; /* 仅桌面模式 */
+      text-align: center; padding: 2px 0;
+    }
+
+    /* ── 录音控制区 ── */
+    .control-area {
+      padding: 12px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .start-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .start-btn:hover { background: #005ecb; }
+    .start-btn:active { transform: scale(0.96); }
+    .start-btn:disabled {
+      background: #c7c7cc;
+      cursor: not-allowed;
+    }
+    .start-btn.hidden { display: none; }
+    .start-btn svg { width: 18px; height: 18px; }
+
+    .record-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bar-bg);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: opacity 0.3s, transform 0.3s;
+      transform: scale(0.85);
+      opacity: 0;
+    }
+    .record-bar.hidden {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+      display: none;
+    }
+    .record-bar.ready {
+      animation: recordBarIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes recordBarIn {
+      0%   { opacity: 0; transform: scale(0.85); }
+      60%  { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .btn-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-circle:active { transform: scale(0.9); }
+    .btn-cancel { background: #3a3a3c; }
+    .btn-cancel svg { stroke: #ffffff; }
+    .btn-confirm-rec { background: #ffffff; }
+    .btn-confirm-rec svg { stroke: #1c1c1e; }
+
+    .waveform-container {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 28px;
+      min-width: 100px;
+      padding: 0 6px;
+    }
+    .waveform-bar {
+      width: 3px; height: 3px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: height 0.08s ease;
+    }
+
+    /* ── 纠错条 ── */
+    .correction-bar {
+      margin: 0 16px 8px;
+      background: #fff;
+      border: 1px solid #e0e6f6;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      overflow: hidden;
+      display: none;
+      flex-shrink: 0;
+    }
+    .correction-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--text);
+      background: linear-gradient(135deg,#f8f9ff,#f0f4ff);
+    }
+    .corr-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .corr-btn-view { background: var(--accent); color: #fff; }
+    .corr-btn-view:hover { background: #005bb5; }
+    .corr-btn-dismiss { background: #f0f0f2; color: var(--muted); }
+    .corr-btn-dismiss:hover { background: #e5e5ea; }
+    .corr-btn-add { background: var(--text); color: #fff; }
+    .corr-btn-add:hover { background: #333; }
+    .correction-dropdown {
+      padding: 10px 14px;
+      border-top: 1px solid #e5e5ea;
+    }
+    .corr-pair-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .corr-pair-row:hover { background: #f8f8fa; border-radius: 6px; }
+    .corr-pair-dim { opacity: 0.55; }
+    .corr-pair-from { color: var(--danger); }
+    .corr-pair-arrow { color: var(--muted); }
+    .corr-pair-to { color: var(--success); font-weight: 600; }
+    .corr-pair-sim { font-size: 10px; color: var(--muted); margin-left: auto; }
+    .corr-pair-hint { font-size: 10px; color: #ff9500; }
+    .corr-expand-char {
+      display: inline-block;
+      color: #c7c7cc;
+      border: 1px dashed #d2d2d7;
+      border-radius: 3px;
+      padding: 0 3px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.5;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .corr-expand-char:hover { color: var(--accent); border-color: var(--accent); }
+    .corr-expanded { color: var(--accent); font-weight: 500; }
+    .corr-dropdown-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f0f0f2;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bar-bg);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 500;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Modal overlay ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      width: 340px;
+      max-height: 80vh;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px;
+      border-bottom: 1px solid #f0f0f2;
+    }
+    .modal-header h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 10px 18px 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid #f0f0f2;
+    }
+    .btn-modal {
+      padding: 7px 18px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-modal-cancel {
+      background: #f0f0f2;
+      color: var(--muted);
+    }
+    .btn-modal-cancel:hover { background: #e5e5ea; }
+    .btn-modal-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-modal-primary:hover { background: #005ecb; }
+
+    /* Form controls */
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid #d2d2d7;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .form-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ── No API Key warning ── */
+    .no-key-hint {
+      text-align: center;
+      font-size: 12px;
+      color: #ff9500;
+      padding: 4px 0;
+    }
+
+    /* ── M2: 可滚动单页设置 ── */
+    :root { --border: #d2d2d7; }
+    .settings {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tabbar {
+      display: flex;
+      flex-shrink: 0;
+      margin: 10px 14px 0;
+      background: var(--card);
+      border: 1px solid #e5e5ea;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .tab-btn {
+      flex: 1; padding: 9px 0; font-size: 13px; font-weight: 600;
+      background: transparent; border: none; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn + .tab-btn { border-left: 1px solid #e5e5ea; }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .tab-panel { display: flex; flex-direction: column; gap: 12px; }
+    .st-section {
+      background: var(--card);
+      border: 1px solid #e5e5ea;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .st-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .st-head h2 { font-size: 14px; font-weight: 700; color: var(--text); }
+    .st-section .desc { font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+    .st-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .st-row:last-child { margin-bottom: 0; }
+    .st-row-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); }
+    .st-row-label svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    .st-ctl {
+      width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 13px; background: var(--card); color: var(--text); outline: none;
+    }
+    .st-ctl:focus { border-color: var(--accent); }
+    .st-save {
+      width: 100%; padding: 9px; border: none; border-radius: 8px;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 4px;
+    }
+    .st-save:hover { background: #005bbf; }
+    .st-toggle {
+      width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+      color: var(--text); font-size: 13px; cursor: pointer;
+    }
+    .st-toggle:hover { background: #f5f5f7; }
+    .st-toggle svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    /* 热词 tags */
+    .tags-area { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { display: inline-flex; align-items: center; gap: 4px; background: #f0f0f2; border-radius: 6px; padding: 4px 8px; font-size: 12px; color: var(--text); }
+    .tag .remove { cursor: pointer; color: var(--muted); font-weight: 700; }
+    .tag .remove:hover { color: var(--danger); }
+    .tag .type-badge { font-size: 10px; font-weight: 700; padding: 1px 4px; border-radius: 4px; cursor: pointer; }
+    .tag .type-badge.hard { background: #ffe8e6; color: #d33; }
+    .tag .type-badge.soft { background: #e6f0ff; color: #06c; }
+    .empty-hint { font-size: 12px; color: var(--muted); font-style: italic; }
+    .count-label { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .correction-input-row { display: flex; align-items: center; gap: 6px; }
+    .correction-input-row input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; outline: none; }
+    .correction-input-row input:focus { border-color: var(--accent); }
+    .correction-input-row .arrow { color: var(--muted); }
+    .correction-input-row select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; flex-shrink: 0; }
+    .btn-icon { display: inline-flex; align-items: center; gap: 4px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 12px; color: var(--text); cursor: pointer; }
+    .btn-icon:hover { background: #f5f5f7; }
+    .boost-textarea { width: 100%; height: 160px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; resize: vertical; outline: none; }
+    .boost-textarea:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- 顶栏 -->
+  <div class="header">
+    <div class="header-left">
+      <img class="header-logo" src="/static/logo-corgi.png" alt="logo">
+      <span class="header-title">OneTalk</span>
+    </div>
+    <div class="header-right">
+      <button class="btn-mini" id="btnMini" onclick="shrinkToMini()" title="缩小为迷你悬浮窗" aria-label="缩小为迷你悬浮窗">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 页签（固定在头部下方，始终可见） -->
+  <div class="tabbar">
+    <button class="tab-btn active" data-tab="main" onclick="switchTab('main')">设置</button>
+    <button class="tab-btn" data-tab="hotwords" onclick="switchTab('hotwords')">热词库</button>
+  </div>
+
+  <!-- ═══ 可滚动单页设置 ═══ -->
+  <div class="settings" id="settingsScroll">
+
+    <div class="tab-panel" data-tab="main">
+
+    <!-- 1. 语音服务凭证 (ASR) -->
+    <section class="st-section">
+      <div class="st-head"><h2>语音服务凭证</h2></div>
+      <div class="desc">语音识别（ASR）服务商的密钥。服务商与模型切换请在调试面板操作。</div>
+      <div id="credInlineBody"><p class="form-hint">加载中…</p></div>
+      <button class="st-save" onclick="saveApiKey()">保存凭证</button>
+    </section>
+
+    <!-- 2. LLM 模型凭证 -->
+    <section class="st-section">
+      <div class="st-head"><h2>LLM 模型</h2></div>
+      <div class="desc">文本润色用的大模型连接。提示词等高级项在调试面板设置。</div>
+      <div class="st-row">
+        <label class="st-row-label" for="llmApiKey">API Key</label>
+        <input class="st-ctl" id="llmApiKey" type="password" placeholder="已保存，留空即可保持不变" autocomplete="off">
+      </div>
+      <div class="st-row">
+        <label class="st-row-label" for="llmBaseUrl">Base URL</label>
+        <input class="st-ctl" id="llmBaseUrl" type="text" placeholder="https://open.bigmodel.cn/api/paas/v4">
+      </div>
+      <div class="st-row">
+        <label class="st-row-label" for="llmProvider">协议 / Provider</label>
+        <select class="st-ctl" id="llmProvider">
+          <option value="openai">OpenAI 兼容</option>
+          <option value="zhipu">智谱 Zhipu</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="azure">Azure</option>
+          <option value="openai-completion">OpenAI Completion</option>
+        </select>
+      </div>
+      <div class="st-row">
+        <label class="st-row-label" for="llmModel">模型名</label>
+        <input class="st-ctl" id="llmModel" type="text" placeholder="如 glm-4-flash">
+      </div>
+      <button class="st-save" onclick="saveLlmCreds()">保存 LLM 配置</button>
+    </section>
+
+    </div><!-- /tab-panel main -->
+
+    <div class="tab-panel" data-tab="hotwords" style="display:none">
+
+    <!-- 3. 热词库 -->
+    <section class="st-section">
+      <div class="st-head">
+        <h2>增强词</h2>
+        <button class="btn-icon" onclick="openBoostEditor()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          编辑
+        </button>
+      </div>
+      <div class="desc">加入易被 ASR 识别错的词，引擎优先往这些词上靠，零 Token 消耗。</div>
+      <div class="tags-area" id="boostTags"></div>
+      <div class="count-label" id="boostCount"></div>
+    </section>
+    <section class="st-section">
+      <div class="st-head"><h2>纠错对</h2></div>
+      <div class="desc">误词 → 正确词。Hard = 文本级直接替换（不过 LLM）；Soft = 注入 Prompt 让 LLM 判断。</div>
+      <div class="correction-input-row">
+        <input type="text" id="corrFromInput" placeholder="错误词" onkeydown="corrInputKeydown(event, 'from')">
+        <span class="arrow">→</span>
+        <input type="text" id="corrToInput" placeholder="正确词" onkeydown="corrInputKeydown(event, 'to')">
+        <select id="corrTypeSelect">
+          <option value="hard">Hard</option>
+          <option value="soft">Soft</option>
+        </select>
+      </div>
+      <div class="tags-area" id="correctionTags" style="margin-top:12px"></div>
+      <div class="count-label" id="corrCount"></div>
+    </section>
+
+    </div><!-- /tab-panel hotwords -->
+
+    <div class="tab-panel" data-tab="main">
+
+    <!-- 4. 通用设置 -->
+    <section class="st-section">
+      <div class="st-head"><h2>通用设置</h2></div>
+
+      <div class="st-row">
+        <div class="st-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>录音提示音</span>
+        </div>
+        <select class="st-ctl" id="toneSelect" onchange="onToneChange(this.value)">
+          <option value="off">关闭</option>
+          <option value="Tink" selected>Tink — 清脆轻叩</option>
+          <option value="Pop">Pop — 干净一弹</option>
+          <option value="Glass">Glass — 玻璃清鸣</option>
+          <option value="Ping">Ping — 悦耳叮声</option>
+          <option value="Bottle">Bottle — 空灵回响</option>
+        </select>
+      </div>
+
+      <div class="st-row">
+        <div class="st-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          <span>结束提示音</span>
+        </div>
+        <select class="st-ctl" id="stopToneSelect" onchange="onStopToneChange(this.value)">
+          <option value="off">关闭</option>
+          <option value="Pop" selected>Pop — 干净一弹</option>
+          <option value="Tink">Tink — 清脆轻叩</option>
+          <option value="Glass">Glass — 玻璃清鸣</option>
+          <option value="Ping">Ping — 悦耳叮声</option>
+          <option value="Bottle">Bottle — 空灵回响</option>
+        </select>
+      </div>
+
+      <div class="st-row">
+        <div class="st-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h6"/></svg>
+          <span>全局快捷键</span>
+        </div>
+        <div style="display:flex;width:100%;gap:6px">
+          <input class="st-ctl" id="hotkeyInput" value="Ctrl+Shift+Z" onkeydown="if(event.key==='Enter')applyHotkey()" style="flex:1" aria-label="全局快捷键">
+          <button class="btn-icon" onclick="applyHotkey()" style="flex-shrink:0">应用</button>
+        </div>
+        <div class="hotkey-hint" id="hotkeyHint" style="display:none;text-align:left;padding-top:4px"></div>
+      </div>
+
+      <div class="st-row">
+        <div class="st-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+          <span>麦克风</span>
+        </div>
+        <select class="st-ctl" id="audioDeviceSelect" onchange="selectAudioDevice(this.value)" disabled>
+          <option value="">正在加载...</option>
+        </select>
+      </div>
+
+      <div class="st-row">
+        <div class="st-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>识别弹窗</span>
+        </div>
+        <div class="seg-ctrl" id="overlayModeCtrl">
+          <button class="seg-btn active" data-mode="waveform" onclick="setOverlayMode('waveform')"> 波形图</button>
+          <button class="seg-btn" data-mode="text" onclick="setOverlayMode('text')"> 文本框</button>
+          <button class="seg-btn" data-mode="marquee" onclick="setOverlayMode('marquee')"> 跑马灯</button>
+        </div>
+      </div>
+
+      <div class="st-row">
+        <div class="st-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>悬浮球特效</span>
+        </div>
+        <select class="st-ctl" id="effectSelect" onchange="onEffectChange(this.value)">
+          <option value="2" selected>流光彗星 — 金色光带</option>
+          <option value="3">双色追逐 — 蓝橙双带</option>
+          <option value="4">幻彩流光 — 渐变描边</option>
+        </select>
+      </div>
+
+      <div class="st-row">
+        <button class="st-toggle" id="btnSmartPaste" onclick="toggleSmartPaste()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+          <span id="smartPasteLabel">智能粘贴：关</span>
+        </button>
+      </div>
+
+      <div class="st-row">
+        <button class="st-toggle" id="btnSnap" onclick="toggleSnap()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.83-.13 2.68-.37"/><path d="M17 17l4 4"/><path d="M21 17a4 4 0 1 0-8 0 4 4 0 0 0 8 0z"/></svg>
+          <span id="snapLabel">吸附到微信</span>
+        </button>
+      </div>
+    </section>
+
+    </div><!-- /tab-panel main -->
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <!-- 增强词编辑 Modal -->
+  <div class="modal-overlay" id="boostModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeBoostEditor()">
+    <div class="modal" tabindex="-1">
+      <div class="modal-header">
+        <h3>编辑增强词</h3>
+        <button class="modal-close" onclick="closeBoostEditor()" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-hint" style="margin-bottom:8px">每行输入一个词汇，可提高识别准确率。</p>
+        <textarea class="boost-textarea" id="boostTextarea" placeholder="每行输入一个词汇，例如：&#10;阿莫西林&#10;ChatGPT&#10;飞聊腿"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal btn-modal-cancel" onclick="closeBoostEditor()">取消</button>
+        <button class="btn-modal btn-modal-primary" onclick="saveBoostFromEditor()">保存</button>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+// ═══════════════════ Lite UI JS ═══════════════════
+
+const socket = io();
+
+// ── DOM refs ──
+const toast          = document.getElementById('toast');
+const snapLabel      = document.getElementById('snapLabel');
+
+// ── Credential/channel state (凭证门控用) ──
+let asrCredState = null;   // /api/asr/config 的通道+凭证状态
+let hasApiKey = false;
+
+// ── Keyboard: Esc closes the boost editor ──
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const bm = document.getElementById('boostModal');
+  if (bm && bm.classList.contains('show')) closeBoostEditor();
+});
+
+// ── Snap (吸附) ──
+let snapEnabled = false;
+async function toggleSnap() {
+  if (!window.pywebview || !window.pywebview.api) {
+    showToast('吸附功能仅在桌面版可用');
+    return;
+  }
+  if (!snapEnabled) {
+    await window.pywebview.api.start_snap("微信");
+    snapLabel.textContent = '取消吸附';
+    snapEnabled = true;
+    showToast('悬浮球已吸附到微信');
+  } else {
+    await window.pywebview.api.stop_snap();
+    snapLabel.textContent = '吸附到微信';
+    snapEnabled = false;
+    showToast('悬浮球已取消吸附');
+  }
+}
+
+// ── Prompt tone (录音提示音) ──
+let promptTone = 'Tink';
+const toneSelect = document.getElementById('toneSelect');
+let stopTone = 'Pop';
+const stopToneSelect = document.getElementById('stopToneSelect');
+
+async function loadToneSettings() {
+  try {
+    const cfg = await (await fetch('/api/app_config/get')).json();
+    promptTone = cfg.prompt_tone || 'Tink';
+    stopTone = cfg.stop_tone || 'Pop';
+    if (toneSelect) toneSelect.value = promptTone;
+    if (stopToneSelect) stopToneSelect.value = stopTone;
+  } catch (error) {
+    console.warn('[OneTalk] tone settings read failed:', error);
+  }
+}
+loadToneSettings();
+
+function onToneChange(value) {
+  promptTone = value;
+  localStorage.setItem('onetalk_prompt_tone', value);
+  fetch('/api/app_config/save', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({prompt_tone: value}),
+  }).catch(()=>{});
+  if (value !== 'off') playReadyTone(value);
+}
+
+function onStopToneChange(value) {
+  stopTone = value;
+  localStorage.setItem('onetalk_stop_tone', value);
+  fetch('/api/app_config/save', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({stop_tone: value})}).catch(()=>{});
+  if (value !== 'off') playReadyTone(value);
+}
+
+// ── 音效系统（OfflineAudioContext 解码 + 在线 Context 播放）──
+const _SOUND_FILES = {
+  Tink:   '/static/sounds/Tink.wav',
+  Pop:    '/static/sounds/Pop.wav',
+  Glass:  '/static/sounds/Glass.wav',
+  Ping:   '/static/sounds/Ping.wav',
+  Bottle: '/static/sounds/Bottle.wav',
+};
+const _toneBuffers = {};
+let _playAC = null;
+
+function _getPlayAC() {
+  if (!_playAC || _playAC.state === 'closed') _playAC = new AudioContext();
+  return _playAC;
+}
+
+// 用 OfflineAudioContext 解码（纯计算，不需要用户手势，不会被挂起）
+async function _preloadSounds() {
+  for (const [name, url] of Object.entries(_SOUND_FILES)) {
+    try {
+      const resp = await fetch(url);
+      const arr  = await resp.arrayBuffer();
+      // 用一个临时 OfflineAudioContext 仅用于解码
+      const oac  = new OfflineAudioContext(1, 1024, 22050);
+      _toneBuffers[name] = await oac.decodeAudioData(arr);
+      console.log(`[OneTalk] sound loaded: ${name}`);
+    } catch(e) {
+      console.warn(`[OneTalk] sound preload failed: ${name}`, e);
+    }
+  }
+}
+_preloadSounds();
+
+function playReadyTone(type) {
+  if (!type || type === 'off') return;
+  try {
+    const buf = _toneBuffers[type];
+    if (!buf) { console.warn('[OneTalk] buffer not ready:', type); return; }
+    const ac = _getPlayAC();
+    const _play = () => {
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.connect(ac.destination);
+      src.start(0);
+    };
+    if (ac.state === 'suspended') ac.resume().then(_play);
+    else _play();
+  } catch (e) {
+    console.warn('[OneTalk] tone error:', e);
+  }
+}
+
+// ── 语音服务凭证 modal（按需分节：对"被通道引用且需要凭证"的服务商各渲染一节，
+// 通常一节、跨厂商两节；不提供服务商切换——高级设置只在 Full UI）──
+let credSectionRequestId = 0;
+async function loadCredSection() {
+  const requestId = ++credSectionRequestId;
+  const body = document.getElementById('credInlineBody');
+  if (!body) return;
+  body.innerHTML = '<p class="form-hint">加载中…</p>';
+  try {
+    const [cat, cfg] = await Promise.all([
+      fetch('/api/asr/catalog').then(r => r.json()),
+      fetch('/api/asr/config').then(r => r.json()),
+    ]);
+    if (requestId !== credSectionRequestId) return;
+    asrCredState = cfg;
+    const referenced = [...new Set([cfg.provider_primary,
+                                    cfg.dual_pass ? cfg.provider_secondary : null])]
+      .filter(Boolean);
+    let html = '';
+    for (const pid of referenced) {
+      const p = (cat.providers || []).find(x => x.id === pid);
+      if (!p || !p.credential_fields.length) continue;   // 无需凭证的服务商不渲染
+      const masked = (cfg.providers[pid] || {}).credentials_masked || {};
+      html += `<div class="cred-section" data-pid="${p.id}" style="margin-bottom:10px">`;
+      if (referenced.length > 1) {
+        html += `<div class="st-row-label" style="font-weight:700;margin-bottom:6px">${p.name}</div>`;
+      }
+      for (const f of p.credential_fields) {
+        const ph = masked[f.key] ? `${masked[f.key]}（已保存，输入以更换）` : (f.placeholder || '');
+        html += `
+          <label class="st-row-label" style="margin-bottom:4px">${f.label}</label>
+          <input class="st-ctl" data-cred-field="${f.key}" data-cred-pid="${p.id}"
+                 type="${f.type === 'password' ? 'password' : 'text'}"
+                 placeholder="${ph}" autocomplete="off" style="margin-bottom:10px">`;
+      }
+      html += `</div>`;
+    }
+    if (!html) html = '<p class="form-hint">当前服务商无需填写凭证。</p>';
+    body.innerHTML = html;
+  } catch (e) {
+    if (requestId !== credSectionRequestId) return;
+    body.innerHTML = '<p class="form-hint">加载失败: ' + e.message + '</p>';
+  }
+}
+async function saveApiKey() {
+  // 按服务商分组收集非空输入，POST /api/asr/config（credentials 深合并）
+  const byPid = {};
+  document.querySelectorAll('#credInlineBody [data-cred-field]').forEach(inp => {
+    if (inp.value.trim()) {
+      (byPid[inp.dataset.credPid] ||= {})[inp.dataset.credField] = inp.value.trim();
+    }
+  });
+  if (!Object.keys(byPid).length) { showToast('没有要更新的凭证'); return; }
+  try {
+    const providers = {};
+    for (const pid of Object.keys(byPid)) providers[pid] = { credentials: byPid[pid] };
+    const resp = await fetch('/api/asr/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ providers }),
+    });
+    const data = await resp.json();
+    if (data.success) {
+      asrCredState = data.config;
+      _applyCredGate();
+      showToast('凭证已保存');
+      loadCredSection();
+    } else {
+      alert('保存失败: ' + (data.error || '未知错误'));
+    }
+  } catch (e) {
+    alert('保存失败: ' + e.message);
+  }
+}
+
+// ── LLM 模型凭证（Key / base_url / provider / model）──
+async function loadLlmCreds() {
+  try {
+    const cfg = await (await fetch('/api/get_config')).json();
+    const bu = document.getElementById('llmBaseUrl');
+    const pv = document.getElementById('llmProvider');
+    const mn = document.getElementById('llmModel');
+    const ak = document.getElementById('llmApiKey');
+    if (bu) bu.value = cfg.base_url || '';
+    if (pv && cfg.model_provider) pv.value = cfg.model_provider;
+    if (mn) mn.value = cfg.model_name || '';
+    if (ak) ak.value = '';   // 已保存的 Key 不回填，留空即保持不变
+  } catch (e) {
+    console.warn('[OneTalk] load LLM config failed:', e);
+  }
+}
+async function saveLlmCreds() {
+  const payload = {
+    base_url: document.getElementById('llmBaseUrl').value.trim(),
+    model_provider: document.getElementById('llmProvider').value,
+    model_name: document.getElementById('llmModel').value.trim(),
+  };
+  const apiKey = document.getElementById('llmApiKey').value.trim();
+  if (apiKey) payload.api_key = apiKey;   // 留空 = 保持已保存的 Key
+  try {
+    const resp = await fetch('/api/save_config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await resp.json();
+    if (data && (data.success === undefined || data.success)) {
+      document.getElementById('llmApiKey').value = '';
+      showToast('LLM 配置已保存');
+    } else {
+      alert('保存失败: ' + (data.error || '未知错误'));
+    }
+  } catch (e) {
+    alert('保存失败: ' + e.message);
+  }
+}
+
+// ── 热词库（增强词 + 纠错对）──
+let boostTerms = [];
+let corrections = [];
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+async function loadHotwords() {
+  try {
+    const data = await (await fetch('/api/hotwords/get')).json();
+    boostTerms = data.user_hotwords?.boost_terms || [];
+    corrections = data.user_hotwords?.corrections || [];
+    renderBoostTags();
+    renderCorrections();
+  } catch (e) {
+    console.error('[OneTalk] load hotwords failed:', e);
+  }
+}
+function renderBoostTags() {
+  const container = document.getElementById('boostTags');
+  if (!container) return;
+  container.innerHTML = '';
+  if (boostTerms.length === 0) {
+    container.innerHTML = '<span class="empty-hint">暂无增强词，点击右上角编辑添加</span>';
+  } else {
+    boostTerms.forEach((term, i) => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.innerHTML = escapeHtml(term) + `<span class="remove" onclick="removeBoostTerm(${i})">&times;</span>`;
+      container.appendChild(tag);
+    });
+  }
+  document.getElementById('boostCount').textContent =
+    boostTerms.length > 0 ? `共 ${boostTerms.length} 个词汇` : '';
+}
+function removeBoostTerm(index) {
+  boostTerms.splice(index, 1);
+  renderBoostTags();
+  saveHotwords();
+}
+function openBoostEditor() {
+  document.getElementById('boostTextarea').value = boostTerms.join('\n');
+  document.getElementById('boostModal').classList.add('show');
+  document.getElementById('boostTextarea').focus();
+}
+function closeBoostEditor() {
+  document.getElementById('boostModal').classList.remove('show');
+}
+function saveBoostFromEditor() {
+  const text = document.getElementById('boostTextarea').value;
+  boostTerms = [...new Set(text.split('\n').map(s => s.trim()).filter(Boolean))];
+  renderBoostTags();
+  closeBoostEditor();
+  saveHotwords();
+}
+function renderCorrections() {
+  const container = document.getElementById('correctionTags');
+  if (!container) return;
+  container.innerHTML = '';
+  if (corrections.length === 0) {
+    container.innerHTML = '<span class="empty-hint">输入错误词和正确词，按回车添加</span>';
+  } else {
+    corrections.forEach((c, i) => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      const t = c.type || 'hard';
+      tag.innerHTML = `<span class="type-badge ${t}" onclick="toggleCorrType(${i})" title="点击切换类型">${t.toUpperCase()}</span>` +
+        escapeHtml(c.from) + '<span style="margin:0 3px;color:#86868b;">→</span>' + escapeHtml(c.to) +
+        `<span class="remove" onclick="removeCorrection(${i})">&times;</span>`;
+      container.appendChild(tag);
+    });
+  }
+  document.getElementById('corrCount').textContent =
+    corrections.length > 0 ? `共 ${corrections.length} 个纠错对` : '';
+}
+function corrInputKeydown(e, field) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  if (field === 'from') {
+    document.getElementById('corrToInput').focus();
+    return;
+  }
+  const fromEl = document.getElementById('corrFromInput');
+  const toEl = document.getElementById('corrToInput');
+  const from = fromEl.value.trim();
+  const to = toEl.value.trim();
+  if (from && to) {
+    if (!corrections.some(c => c.from === from && c.to === to)) {
+      corrections.push({ from, to, type: document.getElementById('corrTypeSelect').value });
+      renderCorrections();
+      saveHotwords();
+    }
+    fromEl.value = '';
+    toEl.value = '';
+    fromEl.focus();
+  }
+}
+function toggleCorrType(index) {
+  const c = corrections[index];
+  c.type = (c.type || 'hard') === 'hard' ? 'soft' : 'hard';
+  renderCorrections();
+  saveHotwords();
+}
+function removeCorrection(index) {
+  corrections.splice(index, 1);
+  renderCorrections();
+  saveHotwords();
+}
+async function saveHotwords() {
+  const validCorrections = corrections.filter(c => c.from && c.to);
+  try {
+    const resp = await fetch('/api/hotwords/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ boost_terms: boostTerms, corrections: validCorrections }),
+    });
+    const data = await resp.json();
+    if (data.success) {
+      corrections = validCorrections;
+      renderCorrections();
+      showToast('已保存');
+    } else {
+      showToast('保存失败: ' + (data.error || ''));
+    }
+  } catch (e) {
+    showToast('保存失败: ' + e.message);
+  }
+}
+
+// 凭证状态：记录主通道服务商是否已配置凭证（录音入口已移出 Lite，这里仅更新状态）
+function _applyCredGate() {
+  const cfg = asrCredState;
+  if (!cfg) return;
+  const priPv = cfg.providers[cfg.provider_primary];
+  hasApiKey = !priPv || priPv.has_credentials !== false;
+}
+
+
+// 录音/识别的 ASR 事件、结果渲染与管线已移出 Lite（录音改由快捷键 / 悬浮球触发，
+// 反馈在悬浮球与原生浮窗）。Lite 仅保留设置相关逻辑。
+
+function showToast(msg) {
+  if (msg) toast.textContent = msg;
+  else toast.textContent = '已复制到剪贴板';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1500);
+}
+
+// ── 桌面增强：原生音频转发 + 设置偏好（录音 UI 已移出 Lite）──
+let isDesktop = false;
+const hotkeyHint = document.getElementById('hotkeyHint');
+
+function shrinkToMini() {
+  if (window.pywebview) {
+    window.pywebview.api.shrink_to_mini();
+  }
+}
+
+function initDesktopMode() {
+  isDesktop = true;
+  console.log('[OneTalk] desktop mode activated');
+
+  // 注册 Lite sid，供 Python 原生音频转发
+  // 隔夜唤醒时 socket 重连触发 connect，但 pywebview 桥接可能尚未就绪，需重试
+  function registerLiteSid(retries) {
+    retries = retries || 0;
+    if (socket.id && window.pywebview) {
+      window.pywebview.api.register_lite_sid(socket.id);
+      console.log('[OneTalk] lite sid registered:', socket.id, '(retry=' + retries + ')');
+    } else if (socket.id && retries < 10) {
+      console.log('[OneTalk] pywebview not ready, retry registerLiteSid in 200ms (attempt ' + retries + ')');
+      setTimeout(() => registerLiteSid(retries + 1), 200);
+    }
+  }
+  if (socket.id) registerLiteSid();
+  socket.on('connect', () => registerLiteSid(0));
+
+  // 显示桌面专属 UI
+  hotkeyHint.style.display = 'block';
+  const btnMini = document.getElementById('btnMini');
+  if (btnMini) btnMini.style.display = 'flex';
+  loadDesktopPreferences();
+  // 录音由快捷键 / 悬浮球触发，状态反馈在悬浮球与原生浮窗；Lite 不再监听录音事件或显示结果。
+}
+
+async function loadDesktopPreferences() {
+  if (!window.pywebview || !window.pywebview.api) return;
+  const hotkeyInput = document.getElementById('hotkeyInput');
+  const audioSelect = document.getElementById('audioDeviceSelect');
+  try {
+    const [hotkeyState, audioState] = await Promise.all([
+      window.pywebview.api.get_hotkey_status(),
+      window.pywebview.api.get_audio_devices(),
+    ]);
+    if (hotkeyState && hotkeyState.ok) {
+      hotkeyInput.value = hotkeyState.combo;
+      hotkeyHint.textContent = hotkeyState.registered === false
+        ? (hotkeyState.error || (hotkeyState.combo + ' 当前不可用，请更换'))
+        : hotkeyState.combo + ' 按一下开始/结束';
+    }
+    audioSelect.innerHTML = '<option value="">系统默认麦克风</option>';
+    if (audioState && audioState.ok) {
+      audioState.devices.forEach(device => {
+        const option = document.createElement('option');
+        option.value = String(device.id);
+        option.textContent = device.name + (device.is_default ? '（默认）' : '');
+        audioSelect.appendChild(option);
+      });
+      audioSelect.value = audioState.selected == null ? '' : String(audioState.selected);
+      audioSelect.disabled = false;
+    } else {
+      audioSelect.innerHTML = '<option value="">未找到可用麦克风</option>';
+    }
+  } catch (error) {
+    showToast('桌面设置读取失败');
+  }
+}
+
+async function applyHotkey() {
+  const input = document.getElementById('hotkeyInput');
+  const result = await window.pywebview.api.set_hotkey(input.value.trim());
+  if (!result || !result.ok) {
+    showToast((result && result.error) || '快捷键设置失败');
+    return;
+  }
+  input.value = result.combo;
+  hotkeyHint.textContent = result.combo + ' 按一下开始/结束';
+  showToast('快捷键已更新');
+}
+
+async function selectAudioDevice(value) {
+  const result = await window.pywebview.api.select_audio_device(value);
+  if (!result || !result.ok) {
+    showToast((result && result.error) || '麦克风切换失败');
+    await loadDesktopPreferences();
+    return;
+  }
+  showToast('麦克风已更新');
+}
+
+// pywebview 异步注入 JS bridge，必须监听 ready 事件
+if (window.pywebview) {
+  initDesktopMode();
+} else {
+  window.addEventListener('pywebviewready', initDesktopMode);
+}
+
+// ── 弹窗模式拉取 & 切换 ──
+window._overlayMode = 'waveform';
+
+async function setOverlayMode(mode) {
+  window._overlayMode = mode;
+  document.querySelectorAll('#overlayModeCtrl .seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  // 合并到 config
+  try {
+    const cfg = await (await fetch('/api/app_config/get')).json();
+    cfg.overlay_mode = mode;
+    await fetch('/api/app_config/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cfg),
+    });
+  } catch(e) { console.warn('[OneTalk] save overlay_mode failed:', e); }
+}
+
+// ── 悬浮球处理特效选择 ──
+function onEffectChange(value) {
+  const v = parseInt(value, 10) || 2;
+  fetch('/api/app_config/save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ processing_effect: v }),
+  }).catch(e => console.warn('[OneTalk] save processing_effect failed:', e));
+  // 立即在悬浮球上预览选中的特效
+  if (window.pywebview) window.pywebview.api.test_processing_effect(v);
+}
+
+// ── 智能粘贴开关 ──
+window._smartPasteEnabled = false;
+
+async function toggleSmartPaste() {
+  window._smartPasteEnabled = !window._smartPasteEnabled;
+  document.getElementById('smartPasteLabel').textContent =
+    '智能粘贴：' + (window._smartPasteEnabled ? '开' : '关');
+  try {
+    const cfg = await (await fetch('/api/app_config/get')).json();
+    cfg.smart_paste = window._smartPasteEnabled;
+    await fetch('/api/app_config/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cfg),
+    });
+  } catch(e) { console.warn('[OneTalk] save smart_paste failed:', e); }
+}
+
+// ── Init: 应用配置 + 凭证门控（M3.3：门控改按主通道服务商凭证判定）──
+(async function checkApiKey() {
+  try {
+    const [data, asrCfg] = await Promise.all([
+      fetch('/api/app_config/get').then(r => r.json()),
+      fetch('/api/asr/config').then(r => r.json()),
+    ]);
+    // 应用弹窗模式
+    if (data.overlay_mode) {
+      window._overlayMode = data.overlay_mode;
+      document.querySelectorAll('#overlayModeCtrl .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === data.overlay_mode);
+      });
+    }
+    // 应用智能粘贴配置
+    if (data.smart_paste) {
+      window._smartPasteEnabled = true;
+      document.getElementById('smartPasteLabel').textContent = '智能粘贴：开';
+    }
+    // 应用悬浮球特效选择
+    if (data.processing_effect) {
+      const es = document.getElementById('effectSelect');
+      if (es) es.value = String(data.processing_effect);
+    }
+    asrCredState = asrCfg;
+    _applyCredGate();   // 主通道无凭证 → 禁用录音；仅副通道无凭证 → 录音时退化
+  } catch (e) {
+    console.warn('config check failed:', e);
+  }
+})();
+
+// ── 设置 / 热词库 页签切换 ──
+function switchTab(name) {
+  document.querySelectorAll('.tabbar .tab-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.settings .tab-panel').forEach(p =>
+    p.style.display = (p.dataset.tab === name) ? 'flex' : 'none');
+  const sc = document.getElementById('settingsScroll');
+  if (sc) sc.scrollTop = 0;
+}
+
+// ── M2: 加载前台设置各区块（凭证 / LLM / 热词）──
+loadCredSection();
+loadLlmCreds();
+loadHotwords();
+
+
+</script>
+</body>
+</html>

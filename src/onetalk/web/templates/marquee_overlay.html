@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    width: 100%; height: 100%;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 文本条 — 完全还原 mini_float .text-bar ── */
+  .bar {
+    position: absolute;
+    top: 8px; left: 8px;
+    width: 200px; height: 26px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow: hidden;
+    animation: barIn 0.22s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .bar.closeable { cursor: pointer; }
+
+  @keyframes barIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+
+  /* ── 状态小圆点 ── */
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #ff3b30;
+    animation: dotPulse 1.2s ease-in-out infinite;
+  }
+  .dot.recognizing { background: #ff9500; animation: none; }
+  .dot.polishing   { background: #007aff; animation: none; }
+  .dot.done        { background: #34c759; animation: none; }
+  .dot.error       { background: #ff3b30; animation: none; }
+  .dot.empty       { background: #aeaeb2; animation: none; }
+
+  @keyframes dotPulse {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.45; }
+  }
+
+  /* ── 文本（RTL 技巧 — 最新内容靠右，旧内容从左截断）── */
+  .txt {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    color: #1d1d1f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    direction: rtl;
+    text-align: left;
+  }
+  .txt.muted { color: #86868b; }
+  .txt.error { color: #ff3b30; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <span class="dot" id="dot"></span>
+  <span class="txt muted" id="txt">正在聆听…</span>
+</div>
+
+<script>
+const bar   = document.getElementById('bar');
+const dotEl = document.getElementById('dot');
+const txtEl = document.getElementById('txt');
+
+let _finalBuf = '';
+let _partial  = '';
+
+function _render() {
+  const full = _finalBuf + _partial;
+  if (!full) {
+    txtEl.className = 'txt muted';
+    txtEl.textContent = '正在聆听…';
+  } else {
+    txtEl.className = 'txt';
+    txtEl.textContent = full;
+  }
+}
+
+// ── Python 调用 ──
+window.setText = function(text, isFinal) {
+  if (isFinal) { _finalBuf += text; _partial = ''; }
+  else          { _partial = text; }
+  _render();
+};
+
+// ── 点击关闭 + 自动关闭 ──
+let _closeable = false;
+document.getElementById('bar').addEventListener('click', () => {
+  if (_closeable) _send('close');
+});
+
+let _autoCloseTimer = null;
+function _scheduleClose(ms) {
+  if (_autoCloseTimer) clearTimeout(_autoCloseTimer);
+  _autoCloseTimer = setTimeout(() => _send('close'), ms);
+}
+
+function _send(action) {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.onetalk)
+    window.webkit.messageHandlers.onetalk.postMessage({ action });
+  else if (window.pywebview && window.pywebview.api)
+    window.pywebview.api.overlay_message(action, 'marquee');
+}
+
+window.setStatus = function(text) {
+  if (_autoCloseTimer) { clearTimeout(_autoCloseTimer); _autoCloseTimer = null; }
+  _closeable = false; bar.classList.remove('closeable');
+
+  if (!text || text === '录音中') {
+    dotEl.className = 'dot';
+    if (!_finalBuf && !_partial) {
+      txtEl.className = 'txt muted';
+      txtEl.textContent = '正在聆听…';
+    }
+  } else if (text === '识别中') {
+    dotEl.className = 'dot recognizing';
+    if (!_finalBuf && !_partial) {
+      txtEl.className = 'txt muted';
+      txtEl.textContent = '识别中…';
+    }
+  } else if (text === '整理中') {
+    dotEl.className = 'dot polishing';
+    txtEl.className = 'txt muted';
+    txtEl.textContent = '整理中…';
+    _finalBuf = ''; _partial = '';
+  } else if (text === '未检测到语音') {
+    dotEl.className = 'dot empty';
+    txtEl.className = 'txt muted';
+    txtEl.textContent = '未检测到语音';
+    _closeable = true; bar.classList.add('closeable');
+    _scheduleClose(2000);
+  } else if (text.startsWith('识别失败') || text === '整理失败') {
+    dotEl.className = 'dot error';
+    txtEl.className = 'txt error';
+    txtEl.textContent = text;
+    _closeable = true; bar.classList.add('closeable');
+    _scheduleClose(3000);
+  } else {
+    dotEl.className = 'dot done';
+    txtEl.className = 'txt';
+    txtEl.textContent = text;
+  }
+};
+
+window.reset = function() {
+  _finalBuf = ''; _partial = '';
+  dotEl.className = 'dot';
+  txtEl.className = 'txt muted';
+  txtEl.textContent = '正在聆听…';
+};
+</script>
+</body>
+</html>

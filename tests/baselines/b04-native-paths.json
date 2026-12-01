@@ -1,0 +1,451 @@
+{
+ "name": "b04-native-paths",
+ "log_window": [
+  "07-09 17:26:20",
+  "07-09 17:27:20"
+ ],
+ "recordings": [
+  {
+   "path": "hotkey",
+   "start_ts": "07-09 17:26:26.884",
+   "events": [
+    {
+     "t": 471,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 473,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 478,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1795,
+     "ev": "secondary_ready_flush",
+     "detail": "7"
+    },
+    {
+     "t": 2308,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "嗯。"
+     ]
+    },
+    {
+     "t": 2343,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2548,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 2742,
+     "ev": "partial",
+     "detail": "我用"
+    },
+    {
+     "t": 3338,
+     "ev": "partial",
+     "detail": "我用快捷键落"
+    },
+    {
+     "t": 4343,
+     "ev": "partial",
+     "detail": "我用快捷键录了第一句"
+    },
+    {
+     "t": 4939,
+     "ev": "partial",
+     "detail": "我用快捷键录了第一句话，这是"
+    },
+    {
+     "t": 5539,
+     "ev": "partial",
+     "detail": "我用快捷键录了第一句话，这是我用快捷键"
+    },
+    {
+     "t": 6541,
+     "ev": "partial",
+     "detail": "我用快捷键录了第一句话，这是我用快捷键录的第一"
+    },
+    {
+     "t": 6556,
+     "ev": "stop"
+    },
+    {
+     "t": 6556,
+     "ev": "stop"
+    },
+    {
+     "t": 6859,
+     "ev": "partial",
+     "detail": "我用快捷键录了第一句话，这是我用快捷键录的第一句话"
+    },
+    {
+     "t": 7014,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "我用快捷键录了第一句话，这是我用快捷键录的第一句话。"
+     ]
+    },
+    {
+     "t": 7014,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 7031,
+     "ev": "final",
+     "detail": "我用快捷键录了第一句话，这是我用快捷键录的第一句话。"
+    },
+    {
+     "t": 7032,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "我用快捷键录了第一句话，这是我用快捷键录的第一句话。"
+     ]
+    },
+    {
+     "t": 7032,
+     "ev": "completed"
+    },
+    {
+     "t": 7048,
+     "ev": "drain",
+     "detail": "T+0.3s secondary stop done"
+    },
+    {
+     "t": 7064,
+     "ev": "closed"
+    },
+    {
+     "t": 7353,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 7353,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 7353,
+     "ev": "finalize",
+     "detail": [
+      "我用快捷键录了第一句话，这是我用快捷键录的第一句话。",
+      "嗯。我用快捷键录了第一句话，这是我用快捷键录的第一句话。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2548,
+    "stop_ms": 6556,
+    "final_after_stop_ms": 475,
+    "completed_after_stop_ms": 476,
+    "finalize_after_stop_ms": 797,
+    "final_text": "我用快捷键录了第一句话，这是我用快捷键录的第一句话。",
+    "finalize_texts": [
+     "我用快捷键录了第一句话，这是我用快捷键录的第一句话。",
+     "嗯。我用快捷键录了第一句话，这是我用快捷键录的第一句话。"
+    ]
+   }
+  },
+  {
+   "path": "miniball",
+   "start_ts": "07-09 17:26:41.356",
+   "events": [
+    {
+     "t": 474,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 475,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 477,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1691,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 2079,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "嗯。"
+     ]
+    },
+    {
+     "t": 2347,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2552,
+     "ev": "partial",
+     "detail": "其"
+    },
+    {
+     "t": 2742,
+     "ev": "partial",
+     "detail": "现在用"
+    },
+    {
+     "t": 3346,
+     "ev": "partial",
+     "detail": "现在用悬浮球"
+    },
+    {
+     "t": 4341,
+     "ev": "partial",
+     "detail": "现在用悬浮球撸第二局"
+    },
+    {
+     "t": 4759,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在用悬浮球撸第二局吧。"
+     ]
+    },
+    {
+     "t": 5543,
+     "ev": "final",
+     "detail": "现在用悬浮球录第二句话。"
+    },
+    {
+     "t": 5543,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在用悬浮球录第二句话。"
+     ]
+    },
+    {
+     "t": 6547,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 6747,
+     "ev": "partial",
+     "detail": "但"
+    },
+    {
+     "t": 6943,
+     "ev": "partial",
+     "detail": "那是"
+    },
+    {
+     "t": 8148,
+     "ev": "partial",
+     "detail": "那是全不"
+    },
+    {
+     "t": 8549,
+     "ev": "partial",
+     "detail": "这是全部球点击的"
+    },
+    {
+     "t": 9941,
+     "ev": "final",
+     "detail": "这是全部球点击的。"
+    },
+    {
+     "t": 9942,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "这是全部球点击的。"
+     ]
+    },
+    {
+     "t": 10754,
+     "ev": "stop"
+    },
+    {
+     "t": 10980,
+     "ev": "completed"
+    },
+    {
+     "t": 10982,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "录的是全部球点击的效果。"
+     ]
+    },
+    {
+     "t": 10982,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 11012,
+     "ev": "closed"
+    },
+    {
+     "t": 11015,
+     "ev": "drain",
+     "detail": "T+0.1s secondary stop done"
+    },
+    {
+     "t": 11319,
+     "ev": "drain",
+     "detail": "T+0.4s primary final arrived within wait window"
+    },
+    {
+     "t": 11320,
+     "ev": "drain",
+     "detail": "T+0.4s starting finalize"
+    },
+    {
+     "t": 11320,
+     "ev": "finalize",
+     "detail": [
+      "现在用悬浮球录第二句话。这是全部球点击的。",
+      "嗯。现在用悬浮球撸第二局吧。录的是全部球点击的效果。"
+     ]
+    },
+    {
+     "t": 19828,
+     "ev": "secondary_start",
+     "detail": "qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 19828,
+     "ev": "models",
+     "detail": "fun-asr-realtime-2026-02-28"
+    },
+    {
+     "t": 19831,
+     "ev": "primary_open"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2552,
+    "stop_ms": 10754,
+    "final_after_stop_ms": -813,
+    "completed_after_stop_ms": 226,
+    "finalize_after_stop_ms": 566,
+    "final_text": "这是全部球点击的。",
+    "finalize_texts": [
+     "现在用悬浮球录第二句话。这是全部球点击的。",
+     "嗯。现在用悬浮球撸第二局吧。录的是全部球点击的效果。"
+    ]
+   }
+  },
+  {
+   "path": "lite",
+   "start_ts": "07-09 17:27:01.384",
+   "events": [
+    {
+     "t": 474,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 1011,
+     "ev": "secondary_ready_flush",
+     "detail": "3"
+    },
+    {
+     "t": 1746,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 1941,
+     "ev": "partial",
+     "detail": "对"
+    },
+    {
+     "t": 2145,
+     "ev": "partial",
+     "detail": "现在用"
+    },
+    {
+     "t": 2751,
+     "ev": "partial",
+     "detail": "现在用 light 窗口"
+    },
+    {
+     "t": 3546,
+     "ev": "partial",
+     "detail": "现在用light窗口来录一"
+    },
+    {
+     "t": 4547,
+     "ev": "partial",
+     "detail": "现在用light窗口来录一句话"
+    },
+    {
+     "t": 4951,
+     "ev": "partial",
+     "detail": "现在用light窗口来录一句话，录的也"
+    },
+    {
+     "t": 5751,
+     "ev": "partial",
+     "detail": "现在用 light 窗口来录一句话，录的也还可以"
+    },
+    {
+     "t": 6511,
+     "ev": "stop"
+    },
+    {
+     "t": 6652,
+     "ev": "drain_start"
+    },
+    {
+     "t": 7168,
+     "ev": "final",
+     "detail": "现在用 light 窗口来录一句话，录的也还可以。"
+    },
+    {
+     "t": 7209,
+     "ev": "completed"
+    },
+    {
+     "t": 7211,
+     "ev": "secondary_error",
+     "detail": "{'event_id': 'event_F8XGhIHIvHiqPJBxLglbA', 'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Error committing input audio buffer, maybe no invalid audio stream.'}}"
+    },
+    {
+     "t": 7211,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 7251,
+     "ev": "closed"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 1941,
+    "stop_ms": 6511,
+    "final_after_stop_ms": 657,
+    "completed_after_stop_ms": 698,
+    "finalize_after_stop_ms": null,
+    "final_text": "现在用 light 窗口来录一句话，录的也还可以。",
+    "finalize_texts": null
+   }
+  }
+ ]
+}

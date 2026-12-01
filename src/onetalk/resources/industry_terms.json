@@ -1,0 +1,98 @@
+[
+  {
+    "industry": "互联网/IT",
+    "sub_tags": {
+      "版本控制": ["Git", "git", "commit", "push", "pull", "merge", "rebase", "branch", "checkout", "stash", "cherry-pick", "fork", "clone", "diff", "blame", "tag", "release", "PR", "pull request", "code review", "代码审查", "分支", "合并", "冲突", "回滚", "版本控制", "GitHub", "GitLab", "Bitbucket"],
+      "软件开发": ["接口", "集成", "部署", "编译", "重构", "迭代", "回调", "递归", "异步", "同步", "并发", "线程", "进程", "协程", "缓存", "索引", "事务", "中间件", "微服务", "容器", "镜像", "灰度", "热更新", "持续集成", "持续部署", "依赖", "构建", "沙箱", "调试", "debug", "breakpoint", "stack trace", "exception", "runtime", "compile", "build", "deploy", "refactor", "lint", "format"],
+      "编程语言与框架": ["Python", "Java", "JavaScript", "TypeScript", "Go", "Rust", "Swift", "Kotlin", "C++", "Ruby", "PHP", "Dart", "React", "Vue", "Angular", "Next.js", "Nuxt", "Svelte", "Node.js", "Express", "Django", "Flask", "FastAPI", "Spring", "Spring Boot", "Flutter", "SwiftUI", "Electron"],
+      "前端": ["组件", "渲染", "路由", "状态管理", "虚拟DOM", "响应式", "布局", "样式", "动画", "事件绑定", "生命周期", "打包", "脚手架", "热重载", "跨域", "适配", "骨架屏", "懒加载", "服务端渲染", "水合", "CSS", "HTML", "DOM", "Webpack", "Vite", "Tailwind", "SCSS", "npm", "yarn", "pnpm", "ESLint", "Prettier"],
+      "后端与数据库": ["数据库", "表结构", "字段", "主键", "外键", "索引", "查询", "连接池", "分库分表", "读写分离", "消息队列", "定时任务", "鉴权", "令牌", "会话", "网关", "限流", "熔断", "降级", "负载均衡", "日志", "监控", "告警", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "SQL", "NoSQL", "ORM", "migration", "schema", "CRUD", "Kafka", "RabbitMQ", "GraphQL", "gRPC", "RESTful"],
+      "云计算与DevOps": ["Docker", "Kubernetes", "K8s", "pod", "container", "image", "CI/CD", "Jenkins", "pipeline", "GitHub Actions", "AWS", "Azure", "GCP", "阿里云", "腾讯云", "Terraform", "Ansible", "Nginx", "serverless", "Lambda", "云函数", "对象存储", "OSS", "S3", "CDN", "域名", "证书", "SSL", "TLS", "HTTPS", "反向代理", "防火墙", "弹性扩容", "负载均衡"],
+      "网络与协议": ["API", "SDK", "HTTP", "WebSocket", "DNS", "TCP", "UDP", "IP", "端口", "代理", "VPN", "SSH", "FTP", "OAuth", "JWT", "CORS", "带宽", "延迟", "吞吐量", "请求", "响应", "状态码", "header", "cookie", "session", "token", "REST", "RPC", "Webhook"],
+      "AI术语与技术": ["模型", "训练", "推理", "向量", "嵌入", "提示词", "微调", "标注", "特征", "权重", "损失函数", "梯度", "过拟合", "数据集", "语料", "Token", "大模型", "知识图谱", "检索增强", "多模态", "蒸馏", "量化", "Agent", "RAG", "LLM", "GPT", "BERT", "Transformer", "Attention", "embedding", "fine-tune", "RLHF", "DPO", "GRPO", "SFT", "prompt", "prompt engineering", "提示工程", "system prompt", "function calling", "tool use", "tool calling", "MCP", "Model Context Protocol", "A2A", "agentic", "AI Agent", "多智能体", "multi-agent", "workflow", "chain of thought", "CoT", "ReAct", "思维链", "上下文窗口", "context window", "长上下文", "向量数据库", "向量检索", "semantic search", "chunk", "chunking", "rerank", "guardrails", "幻觉", "hallucination", "对齐", "alignment", "RLHF", "人类反馈", "合成数据", "synthetic data", "数据飞轮", "预训练", "后训练", "指令微调", "instruction tuning", "zero-shot", "few-shot", "in-context learning", "ICL", "知识蒸馏", "模型压缩", "INT4", "INT8", "FP16", "BF16", "GGUF", "GPTQ", "AWQ", "vLLM", "TensorRT", "ONNX", "Triton", "推理加速", "batch inference", "流式输出", "streaming", "LangChain", "LangGraph", "LlamaIndex", "LangSmith", "Dify", "Coze", "扣子", "FastGPT", "MaxKB", "RagFlow", "AnythingLLM", "Open WebUI", "Ollama", "LocalAI", "llama.cpp", "whisper", "Stable Diffusion", "Midjourney", "DALL-E", "Sora", "ComfyUI", "ControlNet", "Flux", "diffusion", "LoRA", "QLoRA", "adapter", "PEFT", "ASR", "TTS", "NLP", "OCR", "YOLO", "CNN", "RNN", "GAN", "VAE", "Mamba", "SSM", "MOE", "混合专家", "Mixture of Experts", "scaling law", "涌现", "emergence", "benchmark", "评测", "MMLU", "HumanEval", "开源模型", "闭源模型", "端侧模型", "边缘推理", "Tokenizer", "分词器", "BPE"],
+      "AI公司与产品": ["OpenAI", "Anthropic", "Google", "Meta", "Microsoft", "Apple", "xAI", "Mistral", "Cohere", "Stability AI", "Midjourney", "Runway", "ElevenLabs", "Perplexity", "百度", "阿里", "字节跳动", "腾讯", "华为", "科大讯飞", "月之暗面", "智谱", "百川智能", "零一万物", "MiniMax", "阶跃星辰", "面壁智能", "深度求索", "昆仑万维", "商汤", "旷视", "ChatGPT", "GPT-4", "GPT-4o", "o1", "o3", "Claude", "Claude Sonnet", "Claude Opus", "Gemini", "Gemini Pro", "Gemini Flash", "Grok", "Llama", "Llama 3", "Mistral", "Mixtral", "Command R", "Stable Diffusion", "DALL-E", "Sora", "Kling", "可灵", "Veo", "Firefly", "Copilot", "DeepSeek", "DeepSeek V3", "DeepSeek R1", "通义千问", "Qwen", "Qwen3", "文心一言", "ERNIE", "豆包", "Doubao", "Kimi", "GLM", "ChatGLM", "Yi", "零一", "Baichuan", "InternLM", "书生", "MiniMax", "海螺", "Abab", "跃问", "SenseChat", "讯飞星火", "Spark", "盘古", "混元", "Hunyuan", "Udio", "Suno", "Midjourney", "Runway", "Pika", "HeyGen", "D-ID", "Synthesia", "ElevenLabs", "Perplexity", "OpenClaw", "Manus"],
+      "测试与质量": ["单元测试", "集成测试", "端到端测试", "E2E", "mock", "stub", "fixture", "coverage", "assert", "regression", "QA", "bug", "defect", "用例", "自动化测试", "压测", "性能测试", "Playwright", "Selenium", "Jest", "pytest", "JUnit"],
+      "开发工具与AI编程": ["VS Code", "IntelliJ", "Xcode", "Android Studio", "PyCharm", "WebStorm", "Terminal", "命令行", "Shell", "Bash", "Zsh", "Vim", "Neovim", "Emacs", "Postman", "Swagger", "pip", "Maven", "Gradle", "Homebrew", "brew", "Cursor", "Windsurf", "Copilot", "GitHub Copilot", "Codeium", "Tabnine", "Amazon Q", "Cline", "Aider", "Continue", "Supermaven", "Trae", "通义灵码", "Vibe Coding", "vibe coding", "AI编程", "AI辅助编程", "代码补全", "代码生成", "Typeless"],
+      "开发者平台与服务": ["Vercel", "Netlify", "Supabase", "Firebase", "PlanetScale", "Neon", "Railway", "Render", "Fly.io", "Cloudflare", "Cloudflare Workers", "Heroku", "DigitalOcean", "Linode", "Vultr", "v0", "Bolt", "Lovable", "Replit", "CodeSandbox", "StackBlitz", "Gitpod", "GitHub Codespaces", "HuggingFace", "Hugging Face", "Weights and Biases", "wandb", "MLflow", "Kaggle", "Colab", "Google Colab", "Jupyter", "JupyterLab", "Notebook", "Stack Overflow", "PyPI", "Docker Hub", "Harness", "ArgoCD", "Datadog", "Grafana", "Prometheus", "Sentry", "Linear", "Raycast", "Arc", "Warp", "iTerm", "Obsidian", "Logseq", "Typora"],
+      "产品与设计": ["原型", "交互", "用户体验", "需求文档", "产品经理", "灰度发布", "A/B测试", "用户画像", "漏斗", "留存", "转化率", "日活", "月活", "埋点", "数据看板", "竞品分析", "优先级", "MVP", "PRD", "Figma", "Sketch", "Axure", "Jira", "Confluence", "Notion", "Trello", "飞书", "钉钉", "企业微信", "Slack"]
+    }
+  },
+  {
+    "industry": "金融",
+    "sub_tags": {
+      "银行与支付": ["账户", "转账", "清算", "结算", "利率", "汇率", "存款", "贷款", "信用", "风控", "授信", "逾期", "催收", "征信", "对账", "头寸", "拨备", "坏账", "不良率", "资本充足率", "存款准备金"],
+      "证券与投资": ["股票", "债券", "基金", "期货", "期权", "标的", "仓位", "对冲", "套利", "做空", "做多", "涨停", "跌停", "市盈率", "市净率", "估值", "融资", "配股", "分红", "减持", "增持", "大宗交易", "北向资金", "换手率", "净值", "回撤"],
+      "保险": ["保单", "保费", "理赔", "承保", "核保", "免赔额", "保额", "受益人", "投保人", "退保", "精算", "再保险", "健康险", "寿险", "财险", "车险", "赔付率"],
+      "会计与审计": ["资产", "负债", "权益", "损益", "摊销", "折旧", "计提", "对账", "审计", "合规", "税务", "发票", "凭证", "应收", "应付", "利润表", "资产负债表", "现金流量表", "商誉", "递延", "减值"]
+    }
+  },
+  {
+    "industry": "法律",
+    "sub_tags": {
+      "诉讼与仲裁": ["原告", "被告", "起诉", "答辩", "举证", "质证", "辩论", "判决", "裁定", "上诉", "申诉", "执行", "仲裁", "调解", "管辖", "诉讼时效", "保全", "强制执行", "再审", "送达", "传唤", "庭审"],
+      "合同与商事": ["合同", "条款", "履约", "违约", "赔偿", "担保", "抵押", "质押", "保证金", "解除", "终止", "变更", "不可抗力", "格式条款", "合同效力", "善意取得", "缔约过失"],
+      "知识产权": ["专利", "商标", "著作权", "版权", "侵权", "许可", "授权", "转让", "实用新型", "外观设计", "发明", "驳回", "无效宣告", "优先权"],
+      "公司与合规": ["股东", "董事", "监事", "章程", "决议", "清算", "破产", "重组", "并购", "尽职调查", "反垄断", "合规", "注册资本", "股权", "增资", "减资", "法定代表人"]
+    }
+  },
+  {
+    "industry": "医学/医疗",
+    "sub_tags": {
+      "临床诊疗": ["诊断", "处方", "病历", "体征", "症状", "主诉", "查体", "医嘱", "会诊", "转诊", "出院", "随访", "预后", "禁忌", "适应症", "并发症", "鉴别诊断", "危重", "急诊", "门诊", "住院"],
+      "药学": ["剂量", "疗程", "不良反应", "配伍禁忌", "药代动力学", "口服", "静脉注射", "肌肉注射", "处方药", "非处方药", "缓释", "控释", "生物利用度", "半衰期", "药物相互作用"],
+      "检验与影像": ["CT", "MRI", "B超", "X光", "心电图", "血常规", "尿常规", "生化全套", "病理", "活检", "穿刺", "造影", "核磁", "增强扫描", "阳性", "阴性", "参考范围"],
+      "中医": ["辨证施治", "方剂", "君臣佐使", "气血", "阴阳", "经络", "穴位", "针灸", "推拿", "望闻问切", "寒热虚实", "表里", "扶正祛邪", "活血化瘀"]
+    }
+  },
+  {
+    "industry": "教育/学术",
+    "sub_tags": {
+      "教学管理": ["课程", "学分", "学时", "教案", "教纲", "考核", "评估", "成绩", "绩点", "选修", "必修", "辅导", "答疑", "学期", "学年", "招生", "录取", "学位", "毕业"],
+      "科研": ["课题", "论文", "期刊", "引用", "综述", "实验", "对照组", "样本", "变量", "假设", "结论", "同行评审", "影响因子", "开题", "结题", "基金", "项目申报", "学术不端", "查重"],
+      "考试认证": ["高考", "考研", "四六级", "雅思", "托福", "真题", "模拟题", "分数线", "志愿", "面试", "笔试", "复试", "调剂", "保研", "公务员"]
+    }
+  },
+  {
+    "industry": "电商/零售",
+    "sub_tags": {
+      "运营": ["流量", "转化", "客单价", "复购率", "促销", "满减", "优惠券", "秒杀", "直播", "种草", "拉新", "留存", "私域", "社群", "粉丝", "曝光", "点击率", "加购率", "成交率", "GMV", "DAU", "MAU", "ARPU", "LTV", "SKU", "SPU", "ROI", "UV", "PV"],
+      "物流与仓储": ["发货", "揽件", "分拣", "派送", "签收", "退货", "退款", "售后", "逆向物流", "仓储", "周转", "入库", "出库", "盘点", "库位", "拣货", "打包", "时效", "WMS", "TMS", "ERP"],
+      "供应链": ["采购", "库存", "补货", "预售", "供应商", "账期", "毛利", "成本", "定价", "选品", "代发", "一件代发", "保税仓", "跨境", "清关", "关税"],
+      "电商平台与工具": ["淘宝", "天猫", "京东", "拼多多", "抖音", "快手", "小红书", "亚马逊", "Shopify", "独立站", "SaaS", "CRM", "ERP", "BI", "数据中台", "用户标签", "千人千面", "推荐算法", "搜索排名", "SEO", "SEM"]
+    }
+  },
+  {
+    "industry": "制造/工业",
+    "sub_tags": {
+      "生产管理": ["工序", "工艺", "良品率", "产能", "排产", "物料", "BOM", "车间", "流水线", "自动化", "节拍", "换型", "产线", "工装", "夹具", "治具"],
+      "质量控制": ["质检", "抽检", "合格率", "不良品", "返工", "报废", "标准", "认证", "ISO", "六西格玛", "首件", "巡检", "来料检验", "成品检验", "SPC", "FMEA"],
+      "设备与维护": ["设备", "维保", "故障", "停机", "备件", "保养", "巡检", "模具", "刀具", "工装", "润滑", "校准", "台账", "折旧", "OEE"]
+    }
+  },
+  {
+    "industry": "媒体/营销",
+    "sub_tags": {
+      "内容创作": ["文案", "标题", "排版", "推文", "短视频", "脚本", "分镜", "剪辑", "字幕", "封面", "选题", "热点", "爆款", "原创", "转载", "阅读量", "播放量"],
+      "广告投放": ["投放", "曝光", "点击率", "千次展示", "信息流", "竞价", "素材", "落地页", "ROI", "ROAS", "出价", "定向", "人群包", "再营销", "转化成本", "CPM", "CPC", "CPA", "CTR", "CVR", "DSP", "DMP", "RTB"],
+      "品牌与公关": ["舆情", "危机公关", "新闻稿", "媒体关系", "品牌", "声量", "KOL", "KOC", "口碑", "公关稿", "通稿", "声明", "形象", "调性", "IP", "联名"],
+      "设计": ["设计稿", "切图", "标注", "视觉", "UI", "UX", "配色", "字体", "间距", "栅格", "设计规范", "组件库", "设计系统", "交付", "Figma", "Sketch", "Photoshop", "Illustrator", "AE", "Premiere", "Canva"]
+    }
+  },
+  {
+    "industry": "房地产/建筑",
+    "sub_tags": {
+      "房产交易": ["楼盘", "户型", "容积率", "绿化率", "公摊", "预售", "网签", "备案", "过户", "产权", "按揭", "首付", "月供", "公积金贷款", "商业贷款", "评估价", "成交价"],
+      "设计与施工": ["图纸", "施工图", "结构", "暖通", "给排水", "强电", "弱电", "监理", "验收", "竣工", "地基", "承重", "钢筋", "混凝土", "幕墙", "防水", "保温"],
+      "物业管理": ["物业费", "公共维修基金", "停车位", "绿化", "保洁", "安保", "消防", "电梯", "业委会", "物业公司"]
+    }
+  },
+  {
+    "industry": "通用办公",
+    "sub_tags": {
+      "行政与人事": ["考勤", "请假", "报销", "审批", "绩效", "薪酬", "社保", "公积金", "入职", "离职", "调岗", "晋升", "培训", "年假", "加班", "出差", "差旅"],
+      "项目管理": ["排期", "里程碑", "甘特图", "看板", "复盘", "对齐", "拉通", "协同", "周报", "日报", "OKR", "KPI", "进度", "风险", "资源", "交付", "验收", "迭代"],
+      "会议与协作": ["会议纪要", "议程", "决议", "待办", "跟进", "同步", "拉会", "对焦", "头脑风暴", "共识", "行动项", "责任人", "截止日期"],
+      "文档与工具": ["文档", "模板", "表格", "幻灯片", "演示", "大纲", "版本", "协作", "批注", "评论", "导出", "归档", "共享", "权限"]
+    }
+  }
+]

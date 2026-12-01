@@ -1,0 +1,622 @@
+{
+ "name": "b03-qwen3-solo",
+ "primary": "qwen3-asr-flash-realtime",
+ "secondary": null,
+ "provider": "aliyun",
+ "captured_at": "2026-07-09T17:14:32",
+ "git_head": "e0f45d8",
+ "fixtures": {
+  "long_10s.wav": {
+   "events": [
+    {
+     "t": 188,
+     "ev": "asr_status",
+     "status": "listening"
+    },
+    {
+     "t": 1527,
+     "ev": "asr_result",
+     "text": "语音",
+     "is_final": false
+    },
+    {
+     "t": 1528,
+     "ev": "asr_result",
+     "text": "语音。",
+     "is_final": false
+    },
+    {
+     "t": 1613,
+     "ev": "asr_result",
+     "text": "语音输入",
+     "is_final": false
+    },
+    {
+     "t": 1620,
+     "ev": "asr_result",
+     "text": "语音输入的核心",
+     "is_final": false
+    },
+    {
+     "t": 1625,
+     "ev": "asr_result",
+     "text": "语音输入的核心。",
+     "is_final": false
+    },
+    {
+     "t": 2022,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验",
+     "is_final": false
+    },
+    {
+     "t": 2028,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是",
+     "is_final": false
+    },
+    {
+     "t": 2035,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是。",
+     "is_final": false
+    },
+    {
+     "t": 4132,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按",
+     "is_final": false
+    },
+    {
+     "t": 4132,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住",
+     "is_final": false
+    },
+    {
+     "t": 4140,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷",
+     "is_final": false
+    },
+    {
+     "t": 4148,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键",
+     "is_final": false
+    },
+    {
+     "t": 4150,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话",
+     "is_final": false
+    },
+    {
+     "t": 4159,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话。",
+     "is_final": false
+    },
+    {
+     "t": 6163,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，",
+     "is_final": false
+    },
+    {
+     "t": 6172,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松",
+     "is_final": false
+    },
+    {
+     "t": 6179,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开",
+     "is_final": false
+    },
+    {
+     "t": 6186,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后",
+     "is_final": false
+    },
+    {
+     "t": 6192,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字",
+     "is_final": false
+    },
+    {
+     "t": 6198,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻",
+     "is_final": false
+    },
+    {
+     "t": 6206,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻。",
+     "is_final": false
+    },
+    {
+     "t": 8163,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在",
+     "is_final": false
+    },
+    {
+     "t": 8164,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光",
+     "is_final": false
+    },
+    {
+     "t": 8167,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标",
+     "is_final": false
+    },
+    {
+     "t": 8172,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置",
+     "is_final": false
+    },
+    {
+     "t": 8178,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置。",
+     "is_final": false
+    },
+    {
+     "t": 10228,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，",
+     "is_final": false
+    },
+    {
+     "t": 10236,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个",
+     "is_final": false
+    },
+    {
+     "t": 10247,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程",
+     "is_final": false
+    },
+    {
+     "t": 10250,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要",
+     "is_final": false
+    },
+    {
+     "t": 10258,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰",
+     "is_final": false
+    },
+    {
+     "t": 10266,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘",
+     "is_final": false
+    },
+    {
+     "t": 10272,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘。",
+     "is_final": false
+    },
+    {
+     "t": 12232,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，",
+     "is_final": false
+    },
+    {
+     "t": 12236,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别",
+     "is_final": false
+    },
+    {
+     "t": 12250,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确",
+     "is_final": false
+    },
+    {
+     "t": 12250,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率",
+     "is_final": false
+    },
+    {
+     "t": 12257,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和",
+     "is_final": false
+    },
+    {
+     "t": 12264,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和。",
+     "is_final": false
+    },
+    {
+     "t": 14308,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应",
+     "is_final": false
+    },
+    {
+     "t": 14308,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度",
+     "is_final": false
+    },
+    {
+     "t": 14309,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了",
+     "is_final": false
+    },
+    {
+     "t": 14309,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户",
+     "is_final": false
+    },
+    {
+     "t": 14309,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户。",
+     "is_final": false
+    },
+    {
+     "t": 16344,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿",
+     "is_final": false
+    },
+    {
+     "t": 16345,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意",
+     "is_final": false
+    },
+    {
+     "t": 16345,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期",
+     "is_final": false
+    },
+    {
+     "t": 16345,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用",
+     "is_final": false
+    },
+    {
+     "t": 16354,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这",
+     "is_final": false
+    },
+    {
+     "t": 16360,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这。",
+     "is_final": false
+    },
+    {
+     "t": 17535,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这个",
+     "is_final": false
+    },
+    {
+     "t": 17540,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这个工具",
+     "is_final": false
+    },
+    {
+     "t": 17550,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这个工具。",
+     "is_final": false
+    },
+    {
+     "t": 17556,
+     "ev": "asr_result",
+     "text": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这个工具。",
+     "is_final": true
+    },
+    {
+     "t": 17556,
+     "ev": "asr_status",
+     "status": "completed"
+    }
+   ],
+   "t_stop": 17962,
+   "milestones": {
+    "first_partial_ms": 1527,
+    "first_partial_secondary_ms": null,
+    "final_after_stop_ms": -406,
+    "completed_after_stop_ms": -406,
+    "secondary_final_after_stop_ms": null
+   },
+   "final_text_primary": "语音输入的核心体验是按住快捷键说话，松开之后文字立刻出现在光标位置，整个过程不需要碰键盘，识别准确率和响应速度决定了用户愿不愿意长期使用这个工具。",
+   "final_text_secondary": ""
+  },
+  "mixed_num_en.wav": {
+   "events": [
+    {
+     "t": 182,
+     "ev": "asr_status",
+     "status": "listening"
+    },
+    {
+     "t": 1569,
+     "ev": "asr_result",
+     "text": "会议",
+     "is_final": false
+    },
+    {
+     "t": 1590,
+     "ev": "asr_result",
+     "text": "会议。",
+     "is_final": false
+    },
+    {
+     "t": 1694,
+     "ev": "asr_result",
+     "text": "会议改",
+     "is_final": false
+    },
+    {
+     "t": 1694,
+     "ev": "asr_result",
+     "text": "会议改到",
+     "is_final": false
+    },
+    {
+     "t": 1718,
+     "ev": "asr_result",
+     "text": "会议改到下午",
+     "is_final": false
+    },
+    {
+     "t": 1718,
+     "ev": "asr_result",
+     "text": "会议改到下午。",
+     "is_final": false
+    },
+    {
+     "t": 2020,
+     "ev": "asr_result",
+     "text": "会议改到下午三点",
+     "is_final": false
+    },
+    {
+     "t": 2090,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三",
+     "is_final": false
+    },
+    {
+     "t": 2090,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三。",
+     "is_final": false
+    },
+    {
+     "t": 4102,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分",
+     "is_final": false
+    },
+    {
+     "t": 4107,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，",
+     "is_final": false
+    },
+    {
+     "t": 4112,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得",
+     "is_final": false
+    },
+    {
+     "t": 4119,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用",
+     "is_final": false
+    },
+    {
+     "t": 4126,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python",
+     "is_final": false
+    },
+    {
+     "t": 4133,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python。",
+     "is_final": false
+    },
+    {
+     "t": 6185,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和",
+     "is_final": false
+    },
+    {
+     "t": 6190,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和WebSocket",
+     "is_final": false
+    },
+    {
+     "t": 6197,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和WebSocket实现",
+     "is_final": false
+    },
+    {
+     "t": 6207,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和WebSocket实现这个",
+     "is_final": false
+    },
+    {
+     "t": 6213,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和WebSocket实现这个功能",
+     "is_final": false
+    },
+    {
+     "t": 6221,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和WebSocket实现这个功能。",
+     "is_final": false
+    },
+    {
+     "t": 6927,
+     "ev": "asr_result",
+     "text": "会议改到下午三点三十分，记得用Python和WebSocket实现这个功能。",
+     "is_final": true
+    },
+    {
+     "t": 6927,
+     "ev": "asr_status",
+     "status": "completed"
+    }
+   ],
+   "t_stop": 7556,
+   "milestones": {
+    "first_partial_ms": 1569,
+    "first_partial_secondary_ms": null,
+    "final_after_stop_ms": -629,
+    "completed_after_stop_ms": -629,
+    "secondary_final_after_stop_ms": null
+   },
+   "final_text_primary": "会议改到下午三点三十分，记得用Python和WebSocket实现这个功能。",
+   "final_text_secondary": ""
+  },
+  "short_zh.wav": {
+   "events": [
+    {
+     "t": 174,
+     "ev": "asr_status",
+     "status": "listening"
+    },
+    {
+     "t": 1565,
+     "ev": "asr_result",
+     "text": "今天",
+     "is_final": false
+    },
+    {
+     "t": 1574,
+     "ev": "asr_result",
+     "text": "今天。",
+     "is_final": false
+    },
+    {
+     "t": 1663,
+     "ev": "asr_result",
+     "text": "今天天气",
+     "is_final": false
+    },
+    {
+     "t": 1671,
+     "ev": "asr_result",
+     "text": "今天天气不错",
+     "is_final": false
+    },
+    {
+     "t": 1676,
+     "ev": "asr_result",
+     "text": "今天天气不错。",
+     "is_final": false
+    },
+    {
+     "t": 2019,
+     "ev": "asr_result",
+     "text": "今天天气不错，",
+     "is_final": false
+    },
+    {
+     "t": 2033,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们",
+     "is_final": false
+    },
+    {
+     "t": 2033,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们。",
+     "is_final": false
+    },
+    {
+     "t": 4099,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们出去",
+     "is_final": false
+    },
+    {
+     "t": 4110,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们出去走",
+     "is_final": false
+    },
+    {
+     "t": 4138,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们出去走走",
+     "is_final": false
+    },
+    {
+     "t": 4148,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们出去走走吧",
+     "is_final": false
+    },
+    {
+     "t": 4154,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们出去走走吧。",
+     "is_final": false
+    },
+    {
+     "t": 4164,
+     "ev": "asr_result",
+     "text": "今天天气不错，我们出去走走吧。",
+     "is_final": true
+    },
+    {
+     "t": 4164,
+     "ev": "asr_status",
+     "status": "completed"
+    }
+   ],
+   "t_stop": 4494,
+   "milestones": {
+    "first_partial_ms": 1565,
+    "first_partial_secondary_ms": null,
+    "final_after_stop_ms": -330,
+    "completed_after_stop_ms": -330,
+    "secondary_final_after_stop_ms": null
+   },
+   "final_text_primary": "今天天气不错，我们出去走走吧。",
+   "final_text_secondary": ""
+  }
+ }
+}

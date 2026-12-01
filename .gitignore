@@ -1,0 +1,23 @@
+.venv/
+build/
+dist/
+artifacts/
+.pytest_cache/
+.coverage
+htmlcov/
+__pycache__/
+*.py[cod]
+*.log
+*.spec.bak
+.env
+local-data/
+test-results/
+playwright-report/
+*.pfx
+*.p12
+*.cer
+*.key
+*.pem
+
+# Microsoft WebView2 offline installer (fetch with scripts/update_webview2_runtime.ps1)
+packaging/MicrosoftEdgeWebView2RuntimeInstallerX64.exe

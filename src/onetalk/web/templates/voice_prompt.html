@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    width: 100%; height: 100%;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 胶囊容器 ── */
+  .pill {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 0 12px;
+    height: 44px;
+    background: rgba(22, 22, 24, 0.86);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border-radius: 22px;
+    border: 0.5px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 0 0 0.5px rgba(0,0,0,0.3),
+      0 6px 20px rgba(0,0,0,0.45),
+      0 12px 40px rgba(0,0,0,0.25),
+      inset 0 0.5px 0 rgba(255,255,255,0.08);
+    animation: pillIn 0.26s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  /* ── 录音状态指示点 ── */
+  .rec-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #ff3b30;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(255,59,48,0.22);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .rec-dot.idle  { background: rgba(255,255,255,0.25); box-shadow: none; animation: none; }
+  .rec-dot.error { background: #ff3b30; box-shadow: none; animation: none; }
+  .rec-dot.empty { background: rgba(255,255,255,0.25); box-shadow: none; animation: none; }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 2px rgba(255,59,48,0.22); }
+    50%      { box-shadow: 0 0 0 4px rgba(255,59,48,0.12); }
+  }
+
+  /* ── 波形 ── */
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 28px;
+    width: 120px;
+    flex-shrink: 0;
+  }
+  .wbar {
+    width: 3px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.9);
+    transition: height 0.07s ease;
+    flex-shrink: 0;
+  }
+
+  /* ── 状态标签 ── */
+  .status-text {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 34px;
+    text-align: center;
+    transition: color 0.25s;
+  }
+  .status-text.processing { color: rgba(52,199,89,0.95); }
+  .status-text.recording  { color: rgba(255,255,255,0.8); }
+  .status-text.error      { color: rgba(255,59,48,0.95); }
+  .status-text.empty      { color: rgba(255,255,255,0.45); }
+
+  /* ── 操作按钮 ── */
+  .pill-btn {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.09);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pill-btn:hover  { background: rgba(255,255,255,0.18); }
+  .pill-btn:active { transform: scale(0.88); }
+  .pill-btn.cancel:hover  { background: rgba(255,59,48,0.72); }
+  .pill-btn.confirm:hover { background: rgba(52,199,89,0.72); }
+  .pill-btn svg {
+    width: 11px; height: 11px;
+    stroke: rgba(255,255,255,0.9);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── 进场 / 退场动画 ── */
+  @keyframes pillIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.90); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0)    scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="pill" id="pill">
+  <button class="pill-btn cancel" id="btnCancel" title="取消">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  <div class="rec-dot" id="recDot"></div>
+  <div class="waveform" id="waveform"></div>
+  <span class="status-text recording" id="statusText">录音中</span>
+
+  <button class="pill-btn confirm" id="btnConfirm" title="完成">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  </button>
+</div>
+
+<script>
+// ── 波形 bars ──
+const waveformEl = document.getElementById('waveform');
+const BAR_COUNT  = 18;
+const bars = [];
+for (let i = 0; i < BAR_COUNT; i++) {
+  const b = document.createElement('div');
+  b.className = 'wbar';
+  waveformEl.appendChild(b);
+  bars.push(b);
+}
+
+// ── 录音状态点 ──
+const recDot = document.getElementById('recDot');
+
+// ── idle 动画 ──
+let _idleRaf = null;
+let _lastRms = 0;
+
+function _idleAnimate() {
+  const now = Date.now() * 0.0016;
+  bars.forEach((bar, i) => {
+    const phase = (i / BAR_COUNT) * Math.PI * 2.4 + now;
+    bar.style.height = (3 + 3.5 * Math.abs(Math.sin(phase))) + 'px';
+  });
+  _idleRaf = requestAnimationFrame(_idleAnimate);
+}
+_idleRaf = requestAnimationFrame(_idleAnimate);
+
+// ── 音量驱动 ──
+let _levelTimer = null;
+window.setLevel = function(level) {
+  if (_idleRaf) { cancelAnimationFrame(_idleRaf); _idleRaf = null; }
+  _lastRms = level;
+  const now = Date.now() * 0.004;
+  bars.forEach((bar, i) => {
+    const phase = (i / BAR_COUNT) * Math.PI * 2.2 + now;
+    const env   = 0.3 + 0.7 * Math.abs(Math.sin(phase));
+    const h     = Math.max(2.5, Math.min(26, level * 230 * env + 2.5));
+    bar.style.height = h + 'px';
+  });
+  clearTimeout(_levelTimer);
+  _levelTimer = setTimeout(() => {
+    _idleRaf = requestAnimationFrame(_idleAnimate);
+  }, 900);
+};
+
+// ── 点击关闭 + 自动关闭 ──
+let _closeable = false;
+document.getElementById('pill').addEventListener('click', (e) => {
+  if (_closeable && !e.target.closest('button')) _send('close');
+});
+
+let _autoCloseTimer = null;
+function _scheduleClose(ms) {
+  if (_autoCloseTimer) clearTimeout(_autoCloseTimer);
+  _autoCloseTimer = setTimeout(() => _send('close'), ms);
+}
+
+// ── 状态 ──
+const statusEl = document.getElementById('statusText');
+window.setStatus = function(text) {
+  if (_autoCloseTimer) { clearTimeout(_autoCloseTimer); _autoCloseTimer = null; }
+  _closeable = false; document.getElementById('pill').style.cursor = '';
+
+  if (!text || text === '录音中') {
+    statusEl.textContent = '录音中';
+    statusEl.className = 'status-text recording';
+    recDot.className = 'rec-dot';
+  } else if (text === '识别中' || text === '整理中') {
+    statusEl.textContent = text;
+    statusEl.className = 'status-text processing';
+    recDot.className = 'rec-dot idle';
+  } else if (text === '未检测到语音') {
+    statusEl.textContent = text;
+    statusEl.className = 'status-text empty';
+    recDot.className = 'rec-dot empty';
+    _closeable = true; document.getElementById('pill').style.cursor = 'pointer';
+    _scheduleClose(2000);
+  } else if (text.startsWith('识别失败') || text === '整理失败') {
+    statusEl.textContent = text;
+    statusEl.className = 'status-text error';
+    recDot.className = 'rec-dot error';
+    _closeable = true; document.getElementById('pill').style.cursor = 'pointer';
+    _scheduleClose(3000);
+  } else {
+    statusEl.textContent = text;
+    statusEl.className = 'status-text';
+    recDot.className = 'rec-dot idle';
+  }
+};
+
+// ── 重置 ──
+window.reset = function() {
+  window.setStatus('录音中');
+};
+
+// ── 桥接 (webkit.messageHandlers) ──
+function _send(action) {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.onetalk)
+    window.webkit.messageHandlers.onetalk.postMessage({ action });
+  else if (window.pywebview && window.pywebview.api)
+    window.pywebview.api.overlay_message(action, 'voice');
+}
+
+document.getElementById('btnCancel').addEventListener('click',  () => _send('cancel'));
+document.getElementById('btnConfirm').addEventListener('click', () => _send('confirm'));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') _send('cancel');
+});
+</script>
+</body>
+</html>

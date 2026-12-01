@@ -1,0 +1,1290 @@
+{
+ "name": "m1-native-paths-verify",
+ "log_window": [
+  "07-10 09:43:00",
+  "07-10 10:00:00"
+ ],
+ "recordings": [
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 09:43:38.150",
+   "events": [
+    {
+     "t": 2786,
+     "ev": "audio_ready",
+     "detail": "0"
+    },
+    {
+     "t": 2788,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 2797,
+     "ev": "primary_open"
+    },
+    {
+     "t": 4048,
+     "ev": "secondary_ready_flush",
+     "detail": "5"
+    },
+    {
+     "t": 5054,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 5262,
+     "ev": "partial",
+     "detail": "现"
+    },
+    {
+     "t": 5455,
+     "ev": "partial",
+     "detail": "现在"
+    },
+    {
+     "t": 6063,
+     "ev": "partial",
+     "detail": "现在试试用"
+    },
+    {
+     "t": 7052,
+     "ev": "partial",
+     "detail": "现在试试用快捷键"
+    },
+    {
+     "t": 8098,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在是是用快捷键来录音。"
+     ]
+    },
+    {
+     "t": 8453,
+     "ev": "final",
+     "detail": "现在试试用快捷键来。"
+    },
+    {
+     "t": 8454,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在试试用快捷键来。"
+     ]
+    },
+    {
+     "t": 11456,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 11654,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 11853,
+     "ev": "partial",
+     "detail": "听你这么一"
+    },
+    {
+     "t": 12653,
+     "ev": "partial",
+     "detail": "听你这么一说"
+    },
+    {
+     "t": 14058,
+     "ev": "final",
+     "detail": "听你这么一说。"
+    },
+    {
+     "t": 14058,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "听你这么一说。"
+     ]
+    },
+    {
+     "t": 14654,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 14863,
+     "ev": "partial",
+     "detail": "存"
+    },
+    {
+     "t": 15052,
+     "ev": "partial",
+     "detail": "成就感"
+    },
+    {
+     "t": 15724,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "听你这么一说，我还蛮有成就感的呢。"
+     ]
+    },
+    {
+     "t": 16257,
+     "ev": "final",
+     "detail": "成就感真的。"
+    },
+    {
+     "t": 16258,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "成就感真的。"
+     ]
+    },
+    {
+     "t": 17053,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 17256,
+     "ev": "partial",
+     "detail": "对"
+    },
+    {
+     "t": 17463,
+     "ev": "partial",
+     "detail": "拯究了一"
+    },
+    {
+     "t": 18029,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "拯救了一个。"
+     ]
+    },
+    {
+     "t": 18657,
+     "ev": "final",
+     "detail": "拯救了一个。"
+    },
+    {
+     "t": 18658,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "拯救了一个。"
+     ]
+    },
+    {
+     "t": 19453,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 19654,
+     "ev": "partial",
+     "detail": "ど子"
+    },
+    {
+     "t": 19858,
+     "ev": "partial",
+     "detail": "肚子空"
+    },
+    {
+     "t": 21053,
+     "ev": "final",
+     "detail": "肚子痛。"
+    },
+    {
+     "t": 21054,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "肚子痛。"
+     ]
+    },
+    {
+     "t": 21253,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 21459,
+     "ev": "partial",
+     "detail": "是"
+    },
+    {
+     "t": 21490,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "肚子空空的，啥也没有。"
+     ]
+    },
+    {
+     "t": 22457,
+     "ev": "partial",
+     "detail": "上一个"
+    },
+    {
+     "t": 22655,
+     "ev": "final",
+     "detail": "上一个。"
+    },
+    {
+     "t": 22655,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "上一个。"
+     ]
+    },
+    {
+     "t": 24663,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 24858,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 25853,
+     "ev": "partial",
+     "detail": "是的他还是"
+    },
+    {
+     "t": 26673,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "是的，早餐还是得吃的。"
+     ]
+    },
+    {
+     "t": 27659,
+     "ev": "final",
+     "detail": "是的，早餐还是得吃的。"
+    },
+    {
+     "t": 27659,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "是的，早餐还是得吃的。"
+     ]
+    },
+    {
+     "t": 30164,
+     "ev": "stop"
+    },
+    {
+     "t": 30164,
+     "ev": "stop"
+    },
+    {
+     "t": 30415,
+     "ev": "secondary_error",
+     "detail": "{'event_id': 'event_V8y3SPM8Hgp67YBYxa4cm', 'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Error committing input audio buffer, maybe no invalid audio stream.'}}"
+    },
+    {
+     "t": 30416,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 30416,
+     "ev": "completed"
+    },
+    {
+     "t": 30447,
+     "ev": "closed"
+    },
+    {
+     "t": 30453,
+     "ev": "drain",
+     "detail": "T+0.1s secondary stop done"
+    },
+    {
+     "t": 30753,
+     "ev": "drain",
+     "detail": "T+0.4s primary final arrived within wait window"
+    },
+    {
+     "t": 30753,
+     "ev": "drain",
+     "detail": "T+0.4s starting finalize"
+    },
+    {
+     "t": 30753,
+     "ev": "finalize",
+     "detail": [
+      "现在试试用快捷键来。听你这么一说。成就感真的。拯救了一个。肚子痛。上一个。是的，早餐还是得吃的。",
+      "现在是是用快捷键来录音。听你这么一说，我还蛮有成就感的呢。拯救了一个。肚子空空的，啥也没有。是的，早餐还是得吃的。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 5262,
+    "stop_ms": 30164,
+    "final_after_stop_ms": -2505,
+    "completed_after_stop_ms": 252,
+    "finalize_after_stop_ms": 589,
+    "final_text": "是的，早餐还是得吃的。",
+    "finalize_texts": [
+     "现在试试用快捷键来。听你这么一说。成就感真的。拯救了一个。肚子痛。上一个。是的，早餐还是得吃的。",
+     "现在是是用快捷键来录音。听你这么一说，我还蛮有成就感的呢。拯救了一个。肚子空空的，啥也没有。是的，早餐还是得吃的。"
+    ]
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 09:52:12.889",
+   "events": [
+    {
+     "t": 479,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 480,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 485,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1697,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 2114,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "嗯。"
+     ]
+    },
+    {
+     "t": 6554,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 6749,
+     "ev": "partial",
+     "detail": "对"
+    },
+    {
+     "t": 6944,
+     "ev": "partial",
+     "detail": "对别人"
+    },
+    {
+     "t": 7550,
+     "ev": "partial",
+     "detail": "对别人产生了"
+    },
+    {
+     "t": 7816,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "产生了非常。"
+     ]
+    },
+    {
+     "t": 8553,
+     "ev": "partial",
+     "detail": "对别人产生了非常珍惜"
+    },
+    {
+     "t": 8955,
+     "ev": "partial",
+     "detail": "对别人产生了非常珍惜的作用"
+    },
+    {
+     "t": 9945,
+     "ev": "partial",
+     "detail": "对别人产生了非常珍惜的作用听着"
+    },
+    {
+     "t": 10469,
+     "ev": "stop"
+    },
+    {
+     "t": 10469,
+     "ev": "stop"
+    },
+    {
+     "t": 10856,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "正向的作用，挺，我也挺开心。"
+     ]
+    },
+    {
+     "t": 10856,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 10891,
+     "ev": "drain",
+     "detail": "T+0.3s secondary stop done"
+    },
+    {
+     "t": 10942,
+     "ev": "partial",
+     "detail": "对别人产生了非常正向的作用，听着我也挺开心"
+    },
+    {
+     "t": 11141,
+     "ev": "final",
+     "detail": "对别人产生了非常正向的作用，听着我也挺开心。"
+    },
+    {
+     "t": 11141,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "对别人产生了非常正向的作用，听着我也挺开心。"
+     ]
+    },
+    {
+     "t": 11142,
+     "ev": "completed"
+    },
+    {
+     "t": 11174,
+     "ev": "closed"
+    },
+    {
+     "t": 11196,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 11197,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 11197,
+     "ev": "finalize",
+     "detail": [
+      "对别人产生了非常正向的作用，听着我也挺开心。",
+      "嗯。产生了非常。正向的作用，挺，我也挺开心。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 6749,
+    "stop_ms": 10469,
+    "final_after_stop_ms": 672,
+    "completed_after_stop_ms": 673,
+    "finalize_after_stop_ms": 728,
+    "final_text": "对别人产生了非常正向的作用，听着我也挺开心。",
+    "finalize_texts": [
+     "对别人产生了非常正向的作用，听着我也挺开心。",
+     "嗯。产生了非常。正向的作用，挺，我也挺开心。"
+    ]
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 09:57:28.189",
+   "events": [
+    {
+     "t": 475,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 476,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 479,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1791,
+     "ev": "secondary_ready_flush",
+     "detail": "7"
+    },
+    {
+     "t": 2152,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2344,
+     "ev": "partial",
+     "detail": "我现"
+    },
+    {
+     "t": 2542,
+     "ev": "partial",
+     "detail": "我现在很"
+    },
+    {
+     "t": 3353,
+     "ev": "partial",
+     "detail": "我现在很在你那老"
+    },
+    {
+     "t": 4150,
+     "ev": "partial",
+     "detail": "我现在还在你那老板的那上面"
+    },
+    {
+     "t": 4260,
+     "ev": "stop"
+    },
+    {
+     "t": 4260,
+     "ev": "stop"
+    },
+    {
+     "t": 4677,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "我现在还在你那老板的那上面有验收吗？"
+     ]
+    },
+    {
+     "t": 4677,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 4701,
+     "ev": "final",
+     "detail": "我现在还在你那老板的那上面验收呢。"
+    },
+    {
+     "t": 4701,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "我现在还在你那老板的那上面验收呢。"
+     ]
+    },
+    {
+     "t": 4704,
+     "ev": "completed"
+    },
+    {
+     "t": 4716,
+     "ev": "drain",
+     "detail": "T+0.3s secondary stop done"
+    },
+    {
+     "t": 4736,
+     "ev": "closed"
+    },
+    {
+     "t": 5022,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 5022,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 5022,
+     "ev": "finalize",
+     "detail": [
+      "我现在还在你那老板的那上面验收呢。",
+      "我现在还在你那老板的那上面有验收吗？"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2344,
+    "stop_ms": 4260,
+    "final_after_stop_ms": 441,
+    "completed_after_stop_ms": 444,
+    "finalize_after_stop_ms": 762,
+    "final_text": "我现在还在你那老板的那上面验收呢。",
+    "finalize_texts": [
+     "我现在还在你那老板的那上面验收呢。",
+     "我现在还在你那老板的那上面有验收吗？"
+    ]
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 09:57:34.381",
+   "events": [
+    {
+     "t": 476,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 477,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 479,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1693,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 1745,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 1948,
+     "ev": "partial",
+     "detail": "I"
+    },
+    {
+     "t": 2143,
+     "ev": "partial",
+     "detail": "还在那个"
+    },
+    {
+     "t": 2944,
+     "ev": "partial",
+     "detail": "还在那个什么 v c"
+    },
+    {
+     "t": 4083,
+     "ev": "stop"
+    },
+    {
+     "t": 4083,
+     "ev": "stop"
+    },
+    {
+     "t": 4279,
+     "ev": "partial",
+     "detail": "还在那个什么V四那个"
+    },
+    {
+     "t": 4280,
+     "ev": "partial",
+     "detail": "还在那个什么V四那个那个代码里"
+    },
+    {
+     "t": 4506,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "还在那个什么V四那个那个代码里面。"
+     ]
+    },
+    {
+     "t": 4507,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 4545,
+     "ev": "drain",
+     "detail": "T+0.3s secondary stop done"
+    },
+    {
+     "t": 4553,
+     "ev": "final",
+     "detail": "还在那个什么 v 四那个那个代码里面。"
+    },
+    {
+     "t": 4553,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "还在那个什么 v 四那个那个代码里面。"
+     ]
+    },
+    {
+     "t": 4554,
+     "ev": "completed"
+    },
+    {
+     "t": 4591,
+     "ev": "closed"
+    },
+    {
+     "t": 4850,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 4851,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 4851,
+     "ev": "finalize",
+     "detail": [
+      "还在那个什么 v 四那个那个代码里面。",
+      "还在那个什么V四那个那个代码里面。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 1948,
+    "stop_ms": 4083,
+    "final_after_stop_ms": 470,
+    "completed_after_stop_ms": 471,
+    "finalize_after_stop_ms": 768,
+    "final_text": "还在那个什么 v 四那个那个代码里面。",
+    "finalize_texts": [
+     "还在那个什么 v 四那个那个代码里面。",
+     "还在那个什么V四那个那个代码里面。"
+    ]
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 09:57:57.720",
+   "events": [
+    {
+     "t": 472,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 473,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 476,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1691,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 2339,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2540,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 2750,
+     "ev": "partial",
+     "detail": "我现在还"
+    },
+    {
+     "t": 3338,
+     "ev": "partial",
+     "detail": "我现在还在连那个老板"
+    },
+    {
+     "t": 4143,
+     "ev": "stop"
+    },
+    {
+     "t": 4143,
+     "ev": "stop"
+    },
+    {
+     "t": 4359,
+     "ev": "partial",
+     "detail": "我现在还在你那个老板的那个代码里"
+    },
+    {
+     "t": 4583,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "我现在还在你那个老板的那个代码里面验收。"
+     ]
+    },
+    {
+     "t": 4583,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 4616,
+     "ev": "final",
+     "detail": "我现在还在你那个老板的那个代码里面验收。"
+    },
+    {
+     "t": 4617,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "我现在还在你那个老板的那个代码里面验收。"
+     ]
+    },
+    {
+     "t": 4619,
+     "ev": "completed"
+    },
+    {
+     "t": 4621,
+     "ev": "drain",
+     "detail": "T+0.3s secondary stop done"
+    },
+    {
+     "t": 4650,
+     "ev": "closed"
+    },
+    {
+     "t": 4926,
+     "ev": "drain",
+     "detail": "T+0.6s primary final arrived within wait window"
+    },
+    {
+     "t": 4926,
+     "ev": "drain",
+     "detail": "T+0.6s starting finalize"
+    },
+    {
+     "t": 4926,
+     "ev": "finalize",
+     "detail": [
+      "我现在还在你那个老板的那个代码里面验收。",
+      "我现在还在你那个老板的那个代码里面验收。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2540,
+    "stop_ms": 4143,
+    "final_after_stop_ms": 473,
+    "completed_after_stop_ms": 476,
+    "finalize_after_stop_ms": 783,
+    "final_text": "我现在还在你那个老板的那个代码里面验收。",
+    "finalize_texts": [
+     "我现在还在你那个老板的那个代码里面验收。",
+     "我现在还在你那个老板的那个代码里面验收。"
+    ]
+   }
+  },
+  {
+   "path": "hotkey",
+   "start_ts": "07-10 09:58:02.717",
+   "events": [
+    {
+     "t": 28,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 28,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 29,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1240,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 3096,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "四零，本研。"
+     ]
+    },
+    {
+     "t": 3303,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 3497,
+     "ev": "partial",
+     "detail": "哎"
+    },
+    {
+     "t": 3898,
+     "ev": "stop"
+    },
+    {
+     "t": 3899,
+     "ev": "stop"
+    },
+    {
+     "t": 4157,
+     "ev": "secondary_error",
+     "detail": "{'event_id': 'event_Y3UW52d7ed4OFtiXUDbTo', 'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Error committing input audio buffer, maybe no invalid audio stream.'}}"
+    },
+    {
+     "t": 4157,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 4190,
+     "ev": "drain",
+     "detail": "T+0.1s secondary stop done"
+    },
+    {
+     "t": 4210,
+     "ev": "partial",
+     "detail": "验收"
+    },
+    {
+     "t": 4305,
+     "ev": "final",
+     "detail": "验收吗。"
+    },
+    {
+     "t": 4306,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "验收吗。"
+     ]
+    },
+    {
+     "t": 4306,
+     "ev": "completed"
+    },
+    {
+     "t": 4344,
+     "ev": "closed"
+    },
+    {
+     "t": 4495,
+     "ev": "drain",
+     "detail": "T+0.4s primary final arrived within wait window"
+    },
+    {
+     "t": 4495,
+     "ev": "drain",
+     "detail": "T+0.4s starting finalize"
+    },
+    {
+     "t": 4495,
+     "ev": "finalize",
+     "detail": [
+      "验收吗。",
+      "四零，本研。"
+     ]
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 3497,
+    "stop_ms": 3898,
+    "final_after_stop_ms": 407,
+    "completed_after_stop_ms": 408,
+    "finalize_after_stop_ms": 597,
+    "final_text": "验收吗。",
+    "finalize_texts": [
+     "验收吗。",
+     "四零，本研。"
+    ]
+   }
+  },
+  {
+   "path": "miniball",
+   "start_ts": "07-10 09:58:35.446",
+   "events": [
+    {
+     "t": 476,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 477,
+     "ev": "models",
+     "detail": "primary=fun-asr-realtime-2026-02-28, secondary=qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 480,
+     "ev": "primary_open"
+    },
+    {
+     "t": 1692,
+     "ev": "secondary_ready_flush",
+     "detail": "6"
+    },
+    {
+     "t": 2354,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 2748,
+     "ev": "partial",
+     "detail": "现"
+    },
+    {
+     "t": 3153,
+     "ev": "partial",
+     "detail": "我现在还"
+    },
+    {
+     "t": 3553,
+     "ev": "partial",
+     "detail": "我现在还你那个"
+    },
+    {
+     "t": 4353,
+     "ev": "partial",
+     "detail": "现在还在你那个老板的"
+    },
+    {
+     "t": 4946,
+     "ev": "partial",
+     "detail": "现在还在你那个老板的那个项"
+    },
+    {
+     "t": 5547,
+     "ev": "partial",
+     "detail": "现在还在你那个老板的那个项目代码里边"
+    },
+    {
+     "t": 6800,
+     "ev": "collected",
+     "detail": [
+      "2nd",
+      "现在还在你那个老板的那个项目代码里面验收吗？"
+     ]
+    },
+    {
+     "t": 7546,
+     "ev": "final",
+     "detail": "现在还在你那个老板的那个项目代码里面验收吗。"
+    },
+    {
+     "t": 7546,
+     "ev": "collected",
+     "detail": [
+      "pri",
+      "现在还在你那个老板的那个项目代码里面验收吗。"
+     ]
+    },
+    {
+     "t": 11037,
+     "ev": "stop"
+    },
+    {
+     "t": 11270,
+     "ev": "secondary_error",
+     "detail": "{'event_id': 'event_YsGsoskjNuP6WhABogsCw', 'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Error committing input audio buffer, maybe no invalid audio stream.'}}"
+    },
+    {
+     "t": 11270,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 11276,
+     "ev": "completed"
+    },
+    {
+     "t": 11301,
+     "ev": "drain",
+     "detail": "T+0.1s secondary stop done"
+    },
+    {
+     "t": 11312,
+     "ev": "closed"
+    },
+    {
+     "t": 11605,
+     "ev": "drain",
+     "detail": "T+0.4s primary final arrived within wait window"
+    },
+    {
+     "t": 11605,
+     "ev": "drain",
+     "detail": "T+0.4s starting finalize"
+    },
+    {
+     "t": 11606,
+     "ev": "finalize",
+     "detail": [
+      "现在还在你那个老板的那个项目代码里面验收吗。",
+      "现在还在你那个老板的那个项目代码里面验收吗？"
+     ]
+    },
+    {
+     "t": 29330,
+     "ev": "models",
+     "detail": "fun-asr-realtime-2026-02-28"
+    },
+    {
+     "t": 29331,
+     "ev": "secondary_start",
+     "detail": "qwen3-asr-flash-realtime"
+    },
+    {
+     "t": 29333,
+     "ev": "primary_open"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 2748,
+    "stop_ms": 11037,
+    "final_after_stop_ms": -3491,
+    "completed_after_stop_ms": 239,
+    "finalize_after_stop_ms": 569,
+    "final_text": "现在还在你那个老板的那个项目代码里面验收吗。",
+    "finalize_texts": [
+     "现在还在你那个老板的那个项目代码里面验收吗。",
+     "现在还在你那个老板的那个项目代码里面验收吗？"
+    ]
+   }
+  },
+  {
+   "path": "lite",
+   "start_ts": "07-10 09:59:04.977",
+   "events": [
+    {
+     "t": 477,
+     "ev": "audio_ready",
+     "detail": "6400"
+    },
+    {
+     "t": 1011,
+     "ev": "secondary_ready_flush",
+     "detail": "3"
+    },
+    {
+     "t": 1754,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 1948,
+     "ev": "partial",
+     "detail": "来"
+    },
+    {
+     "t": 2149,
+     "ev": "partial",
+     "detail": "那得长"
+    },
+    {
+     "t": 2749,
+     "ev": "partial",
+     "detail": "那得长录音句"
+    },
+    {
+     "t": 4144,
+     "ev": "final",
+     "detail": "那个窗口录一句。"
+    },
+    {
+     "t": 6752,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 6944,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 7150,
+     "ev": "partial",
+     "detail": "L传"
+    },
+    {
+     "t": 8552,
+     "ev": "final",
+     "detail": "Light窗口。"
+    },
+    {
+     "t": 11548,
+     "ev": "partial",
+     "detail": ""
+    },
+    {
+     "t": 11754,
+     "ev": "partial",
+     "detail": "嗯"
+    },
+    {
+     "t": 11946,
+     "ev": "partial",
+     "detail": "好像"
+    },
+    {
+     "t": 12545,
+     "ev": "partial",
+     "detail": "好像识别声音的"
+    },
+    {
+     "t": 14057,
+     "ev": "stop"
+    },
+    {
+     "t": 14226,
+     "ev": "drain_start"
+    },
+    {
+     "t": 14779,
+     "ev": "secondary_error",
+     "detail": "{'event_id': 'event_Iqr2iUkgggdE4b2ryVO6C', 'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Error committing input audio buffer, maybe no invalid audio stream.'}}"
+    },
+    {
+     "t": 14780,
+     "ev": "qwen3_commit_wait",
+     "detail": "ok"
+    },
+    {
+     "t": 15458,
+     "ev": "partial",
+     "detail": "好像识别声音的效果不太好"
+    },
+    {
+     "t": 15459,
+     "ev": "final",
+     "detail": "好像识别声音的效果不太好。"
+    },
+    {
+     "t": 15459,
+     "ev": "completed"
+    },
+    {
+     "t": 15493,
+     "ev": "closed"
+    }
+   ],
+   "milestones": {
+    "first_partial_ms": 1948,
+    "stop_ms": 14057,
+    "final_after_stop_ms": 1402,
+    "completed_after_stop_ms": 1402,
+    "finalize_after_stop_ms": null,
+    "final_text": "好像识别声音的效果不太好。",
+    "finalize_texts": null
+   }
+  }
+ ]
+}

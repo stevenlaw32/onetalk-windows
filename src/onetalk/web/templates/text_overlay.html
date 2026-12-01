@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneTalk</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: transparent;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ── 卡片 ── */
+  .card {
+    position: absolute;
+    inset: 8px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-radius: 16px;
+    border: 0.5px solid rgba(0,0,0,0.09);
+    box-shadow:
+      0 0 0 0.5px rgba(0,0,0,0.05),
+      0 2px 8px rgba(0,0,0,0.07),
+      0 8px 32px rgba(0,0,0,0.12),
+      0 20px 60px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: cardIn 0.28s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 8px 10px 0;
+    flex-shrink: 0;
+  }
+  .header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── 状态胶囊（居中 65% 宽）── */
+  .pill-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 5px 4px 8px;
+    background: #f0f0f5;
+    border-radius: 100px;
+    width: 65%;
+    min-width: 0;
+    transition: background 0.2s;
+  }
+  .pill-row.recording  { background: #f0f0f5; }
+  .pill-row.processing { background: rgba(255,149,0,0.08);  }
+  .pill-row.done       { background: rgba(52,199,89,0.08);  }
+  .pill-row.error      { background: rgba(255,59,48,0.08);  }
+  .pill-row.empty      { background: rgba(142,142,147,0.08); }
+
+  /* mic 图标 */
+  .pill-mic {
+    width: 12px; height: 12px;
+    flex-shrink: 0;
+    color: #8e8e93;
+    transition: color 0.2s;
+  }
+  .pill-row.recording  .pill-mic { color: #8e8e93; }
+  .pill-row.processing .pill-mic { color: #ff9500; }
+  .pill-row.done       .pill-mic { color: #34c759; }
+  .pill-row.error      .pill-mic { color: #ff3b30; }
+  .pill-row.empty      .pill-mic { color: #aeaeb2; }
+
+  /* 波形 */
+  .wave-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 13px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .wave-bar {
+    flex: 1;
+    max-width: 3.5px;
+    border-radius: 2px;
+    background: #c7c7cc;
+    min-height: 2px;
+    transition: height 0.07s ease;
+  }
+  .pill-row.recording  .wave-bar { background: #c7c7cc; }
+  .pill-row.processing .wave-bar { background: rgba(255,149,0,0.7);  }
+  .pill-row.done       .wave-bar { background: rgba(52,199,89,0.5);  }
+  .pill-row.error      .wave-bar { background: rgba(255,59,48,0.4);  }
+  .pill-row.empty      .wave-bar { background: rgba(142,142,147,0.3); }
+
+  /* 状态文字 */
+  .pill-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #6e6e73;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.05px;
+    transition: color 0.2s;
+  }
+  .pill-row.recording  .pill-label { display: none; }
+  .pill-row.processing .pill-label { color: #ff9500; font-weight: 600; }
+  .pill-row.done       .pill-label { color: #34c759; font-weight: 600; }
+  .pill-row.error      .pill-label { color: #ff3b30; font-weight: 600; }
+  .pill-row.empty      .pill-label { color: #aeaeb2; font-weight: 500; }
+
+  /* 胶囊内小按钮 */
+  .pill-btn {
+    width: 20px; height: 20px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pill-btn:active { transform: scale(0.88); }
+  .pill-btn svg { width: 10px; height: 10px; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .btn-confirm-rec {
+    background: #007aff;
+    color: #fff;
+  }
+  .btn-confirm-rec svg { stroke: #fff; }
+  .btn-confirm-rec:hover { background: #0071e3; }
+  .btn-cancel-rec {
+    background: rgba(60,60,67,0.12);
+  }
+  .btn-cancel-rec svg { stroke: #3c3c43; }
+  .btn-cancel-rec:hover { background: rgba(255,59,48,0.14); }
+  .btn-cancel-rec:hover svg { stroke: #ff3b30; }
+
+  /* 关闭按钮（右上角绝对） */
+  .card-close {
+    position: absolute;
+    right: 0;
+    width: 22px; height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(60,60,67,0.1);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card-close:hover  { background: rgba(60,60,67,0.2); }
+  .card-close:active { transform: scale(0.9); }
+  .card-close svg { width: 10px; height: 10px; stroke: #3c3c43; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+  /* 分隔线 */
+  .header-divider {
+    height: 0.5px;
+    background: rgba(0,0,0,0.07);
+    margin: 8px 0 0;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ── 文本区 ── */
+  .text-body {
+    flex: 1;
+    padding: 10px 14px 8px;
+    overflow-y: auto;
+    min-height: 60px;
+  }
+  .text-body::-webkit-scrollbar { width: 3px; }
+  .text-body::-webkit-scrollbar-thumb { background: #d1d1d6; border-radius: 1.5px; }
+
+  #outputText {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #1d1d1f;
+    word-break: break-word;
+    white-space: pre-wrap;
+    min-height: 24px;
+    outline: none;
+    letter-spacing: 0.01em;
+  }
+  #outputText .partial { color: #aeaeb2; }
+  #outputText .final   { color: #1d1d1f; }
+  #outputText .refined { color: #007aff; font-weight: 500; }
+  #outputText.empty::after {
+    content: '正在聆听…';
+    color: #c7c7cc;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px 8px;
+    border-top: 0.5px solid rgba(0,0,0,0.07);
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .footer-left  { display: flex; gap: 6px; }
+  .footer-right { display: flex; gap: 6px; }
+
+  .footer-btn {
+    height: 28px;
+    padding: 0 10px;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 7px;
+    background: rgba(255,255,255,0.8);
+    color: #3c3c43;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .footer-btn:hover  { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.2); }
+  .footer-btn:active { background: rgba(0,0,0,0.09); }
+  .footer-btn svg { width: 12px; height: 12px; stroke: #3c3c43; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; }
+  .footer-btn.primary {
+    background: #007aff;
+    border-color: transparent;
+    color: #fff;
+  }
+  .footer-btn.primary svg { stroke: #fff; }
+  .footer-btn.primary:hover { background: #0071e3; }
+  .footer-btn.disabled { opacity: 0.35; pointer-events: none; }
+
+  .footer-btn.proof {
+    background: #007aff;
+    border-color: transparent;
+    color: #fff;
+  }
+  .footer-btn.proof svg { stroke: #fff; }
+  .footer-btn.proof:hover { background: #0071e3; }
+  .footer-btn.proof.disabled { opacity: 0.35; pointer-events: none; }
+
+  /* 编辑态：文本可编辑时的视觉提示 */
+  #outputText[contenteditable='true'] {
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+    background: rgba(0,122,255,0.02);
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+  }
+
+  /* ── 纠错对面板 ── */
+  .corr-panel {
+    border-top: 0.5px solid rgba(0,0,0,0.07);
+    background: linear-gradient(135deg,#f8f9ff,#f0f4ff);
+    flex-shrink: 0;
+    animation: corrIn 0.2s ease both;
+  }
+  @keyframes corrIn {
+    from { opacity:0; max-height:0; } to { opacity:1; max-height:300px; }
+  }
+  .corr-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    font-size: 11px; color: #1d1d1f; font-weight: 500;
+  }
+  .corr-header span { flex:1; }
+  .corr-btn {
+    border: none; border-radius: 5px;
+    padding: 3px 10px; font-size: 10.5px;
+    cursor: pointer; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .corr-btn-view { background: #0071e3; color: #fff; }
+  .corr-btn-view:hover { background: #005bb5; }
+  .corr-btn-dismiss { background: rgba(0,0,0,0.06); color: #86868b; }
+  .corr-btn-dismiss:hover { background: rgba(0,0,0,0.1); }
+  .corr-btn-add { background: #1d1d1f; color: #fff; }
+  .corr-btn-add:hover { background: #333; }
+  .corr-list {
+    padding: 4px 12px 6px;
+    border-top: 0.5px solid rgba(0,0,0,0.05);
+  }
+  .corr-pair {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 0; font-size: 11px; cursor: pointer;
+  }
+  .corr-pair:hover { background: rgba(0,0,0,0.02); border-radius: 4px; }
+  .corr-pair input[type=checkbox] { width:13px; height:13px; margin:0; }
+  .corr-from { color: #ff3b30; }
+  .corr-arrow { color: #86868b; font-size: 10px; }
+  .corr-to { color: #34c759; font-weight: 600; }
+  .corr-sim { color: #aeaeb2; font-size: 10px; margin-left: auto; }
+  .corr-dim { opacity: 0.5; }
+  .corr-actions {
+    display: flex; justify-content: flex-end; gap: 6px;
+    padding: 4px 12px 6px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="pill-row recording" id="pillRow">
+        <!-- mic icon -->
+        <svg class="pill-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+        <div class="wave-bars" id="waveBars"></div>
+        <span class="pill-label" id="pillLabel">录音中</span>
+        <button class="pill-btn btn-confirm-rec" id="btnConfirm" title="完成录音">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="pill-btn btn-cancel-rec" id="btnCancelRec" title="取消">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <button class="card-close" id="cardClose" title="关闭">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="header-divider"></div>
+  </div>
+
+  <!-- ── 文本 ── -->
+  <div class="text-body">
+    <div id="outputText" class="empty"></div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <div class="footer-left">
+      <button class="footer-btn" id="btnClear" title="清空">
+        <svg viewBox="0 0 24 24">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14H6L5 6"/>
+          <path d="M10 11v6"/><path d="M14 11v6"/>
+          <path d="M9 6V4h6v2"/>
+        </svg>
+        清空
+      </button>
+      <button class="footer-btn proof disabled" id="btnHumanEdit" title="人工校对">
+        <svg viewBox="0 0 24 24">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        人工校对
+      </button>
+    </div>
+    <div class="footer-right">
+      <button class="footer-btn disabled" id="btnProofread" title="复制文本">
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        复制
+      </button>
+      <button class="footer-btn primary" id="btnCopy" title="复制并关闭">
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        复制并粘贴
+      </button>
+    </div>
+  </div>
+
+  <!-- ── 纠错对面板（动态显示）── -->
+  <div class="corr-panel" id="corrPanel" style="display:none">
+    <div class="corr-header">
+      <span id="corrText">检测到纠错对</span>
+      <button class="corr-btn corr-btn-view" id="corrToggle">查看</button>
+      <button class="corr-btn corr-btn-dismiss" id="corrDismiss">忽略</button>
+    </div>
+    <div class="corr-list" id="corrList" style="display:none"></div>
+    <div class="corr-actions" id="corrActions" style="display:none">
+      <button class="corr-btn corr-btn-dismiss" id="corrDismiss2">忽略</button>
+      <button class="corr-btn corr-btn-add" id="corrAdd">添加已选</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── 波形初始化 ──
+const waveBarsEl = document.getElementById('waveBars');
+const pillRow    = document.getElementById('pillRow');
+const pillLabel  = document.getElementById('pillLabel');
+const outputText = document.getElementById('outputText');
+const btnConfirm = document.getElementById('btnConfirm');
+const btnCancelRec = document.getElementById('btnCancelRec');
+
+const BAR_COUNT = 9;
+const barEls = [];
+for (let i = 0; i < BAR_COUNT; i++) {
+  const b = document.createElement('div');
+  b.className = 'wave-bar';
+  b.style.height = '2px';
+  waveBarsEl.appendChild(b);
+  barEls.push(b);
+}
+
+let _lastRms  = 0;
+let _rmsSmooth = 0;
+let _animStopped = false;
+
+(function _animateBars() {
+  if (_animStopped) { barEls.forEach(b => b.style.height = '2px'); return; }
+  _rmsSmooth = _rmsSmooth * 0.72 + _lastRms * 0.28;
+  const t = Date.now() / 1000;
+  barEls.forEach((b, i) => {
+    const phase = t * 4.8 + i * 1.2;
+    const sin01 = (Math.sin(phase) + 1) / 2;
+    const h = _rmsSmooth > 0.012
+      ? 2 + _rmsSmooth * 88 * (0.2 + sin01 * 0.8)
+      : 2.5 + sin01 * 8;
+    b.style.height = Math.min(12, Math.max(2, h)).toFixed(1) + 'px';
+  });
+  requestAnimationFrame(_animateBars);
+})();
+
+// ── 状态管理 ──
+let finalBuffer = '';
+let partialText = '';
+let _isRecording = true;
+let _llmOriginalText = '';  // LLM 原始输出，用于人工校对 diff
+
+function _setHeaderMode(mode) {
+  pillRow.className = 'pill-row ' + mode;
+  btnConfirm.classList.toggle('hidden',    mode !== 'recording');
+  btnCancelRec.classList.toggle('hidden',  mode !== 'recording');
+  const btnHE = document.getElementById('btnHumanEdit');
+  if (mode === 'done' || mode === 'error') {
+    _animStopped = true;
+    document.getElementById('btnProofread').classList.remove('disabled');
+    btnHE.classList.remove('disabled');
+    // 完成后允许编辑文本
+    outputText.contentEditable = 'true';
+  } else if (mode === 'empty') {
+    _animStopped = true;
+    document.getElementById('btnProofread').classList.add('disabled');
+    btnHE.classList.add('disabled');
+    outputText.contentEditable = 'false';
+  } else {
+    _animStopped = false;
+    document.getElementById('btnProofread').classList.add('disabled');
+    btnHE.classList.add('disabled');
+    outputText.contentEditable = 'false';
+  }
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function render() {
+  const combined = finalBuffer + partialText;
+  if (!combined) {
+    outputText.className = 'empty';
+    outputText.innerHTML = '';
+  } else {
+    outputText.className = '';
+    outputText.innerHTML =
+      (finalBuffer ? `<span class="final">${esc(finalBuffer)}</span>` : '') +
+      (partialText ? `<span class="partial">${esc(partialText)}</span>` : '');
+  }
+  outputText.parentElement.scrollTop = outputText.parentElement.scrollHeight;
+}
+
+// ── 点击关闭 + 自动关闭 ──
+let _closeable = false;
+pillRow.addEventListener('click', (e) => {
+  if (_closeable && !e.target.closest('button')) _send('close');
+});
+
+let _autoCloseTimer = null;
+function _scheduleClose(ms) {
+  if (_autoCloseTimer) clearTimeout(_autoCloseTimer);
+  _autoCloseTimer = setTimeout(() => _send('close'), ms);
+}
+
+// ── 公共 API (Python 调用) ──
+window.setStatus = function(text) {
+  if (_autoCloseTimer) { clearTimeout(_autoCloseTimer); _autoCloseTimer = null; }
+  _closeable = false; pillRow.style.cursor = '';
+
+  if (!text || text === '录音中') {
+    pillLabel.textContent = '录音中';
+    _setHeaderMode('recording'); _isRecording = true;
+  } else if (text === '识别中' || text === '整理中') {
+    pillLabel.textContent = text;
+    _setHeaderMode('processing'); _isRecording = false;
+  } else if (text === '未检测到语音') {
+    pillLabel.textContent = text;
+    _setHeaderMode('empty'); _isRecording = false;
+    _closeable = true; pillRow.style.cursor = 'pointer';
+    _scheduleClose(2000);
+  } else if (text.startsWith('识别失败')) {
+    pillLabel.textContent = text;
+    _setHeaderMode('error'); _isRecording = false;
+    _closeable = true; pillRow.style.cursor = 'pointer';
+    _scheduleClose(3000);
+  } else if (text === '整理失败') {
+    pillLabel.textContent = text;
+    _setHeaderMode('error'); _isRecording = false;
+    // text 模式整理失败不自动关闭，保留原始 ASR 文本供用户手动复制
+  } else {
+    pillLabel.textContent = text;
+    _setHeaderMode('done'); _isRecording = false;
+  }
+};
+
+window.setLevel = function(rms) { _lastRms = rms; };
+
+window.appendText = function(text, isFinal) {
+  if (isFinal) { finalBuffer += text; partialText = ''; }
+  else          { partialText = text; }
+  render();
+};
+
+window.setFinalText = function(text) {
+  finalBuffer = text; partialText = '';
+  _llmOriginalText = text;  // 保存原始 LLM 输出
+  pillLabel.textContent = '完成';
+  _setHeaderMode('done');
+  outputText.className = text ? '' : 'empty';
+  outputText.textContent = text || '';
+  outputText.parentElement.scrollTop = outputText.parentElement.scrollHeight;
+};
+
+window.reset = function() {
+  finalBuffer = ''; partialText = '';
+  _llmOriginalText = '';
+  _pendingCorrPairs = [];
+  document.getElementById('corrPanel').style.display = 'none';
+  render();
+  _animStopped = false;
+  pillLabel.textContent = '录音中';
+  _setHeaderMode('recording');
+  _isRecording = true;
+};
+
+window.autoHideIfEmpty = function() {
+  if (!finalBuffer && !partialText) { _send('close'); }
+};
+
+// ── JS → Python 桥接 ──
+function _send(action) {
+  if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.onetalk)
+    window.webkit.messageHandlers.onetalk.postMessage({ action });
+  else if (window.pywebview && window.pywebview.api)
+    window.pywebview.api.overlay_message(action, 'text');
+}
+
+function _doClose()   { _send(_isRecording ? 'cancel' : 'close'); }
+function _doConfirm() { _send('confirm'); }
+function _doCancel()  { _send('cancel'); }
+
+function _doClear() {
+  finalBuffer = ''; partialText = ''; render();
+}
+
+function _getCurrentText() {
+  return (finalBuffer + partialText).trim();
+}
+
+async function _copyText(andClose) {
+  const text = _getCurrentText();
+  if (text) {
+    try {
+      await fetch('/api/clipboard/copy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+    } catch(e) {
+      if (navigator.clipboard) await navigator.clipboard.writeText(text).catch(()=>{});
+    }
+  }
+  if (andClose) _doClose();
+}
+
+btnConfirm.addEventListener('click', _doConfirm);
+btnCancelRec.addEventListener('click', _doCancel);
+document.getElementById('cardClose').addEventListener('click', _doClose);
+document.getElementById('btnClear').addEventListener('click', _doClear);
+document.getElementById('btnCopy').addEventListener('click', () => _copyText(true));
+document.getElementById('btnProofread').addEventListener('click', () => _copyText(false));
+document.getElementById('btnHumanEdit').addEventListener('click', _doHumanEdit);
+
+let _pendingCorrPairs = [];
+
+async function _doHumanEdit() {
+  const editedText = (outputText.innerText || outputText.textContent || '').trim();
+  if (!editedText) return;
+
+  // 1. 复制到剪贴板
+  try {
+    await fetch('/api/clipboard/copy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: editedText }),
+    });
+  } catch(e) {
+    if (navigator.clipboard) await navigator.clipboard.writeText(editedText).catch(()=>{});
+  }
+
+  // 2. 更新最近一条历史记录的 humanText
+  try {
+    await fetch('/api/history/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ index: 0, updates: { humanText: editedText } }),
+    });
+  } catch(e) {
+    console.log('[TextOverlay] history update error:', e.message);
+  }
+
+  // 3. 检测纠错对（如果文本被修改过）→ 在浮层内展示
+  if (_llmOriginalText && editedText !== _llmOriginalText) {
+    try {
+      const resp = await fetch('/api/diff_corrections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ before: _llmOriginalText, after: editedText }),
+      });
+      const data = await resp.json();
+      if (data.pairs && data.pairs.length > 0) {
+        _showCorrPanel(data.pairs);
+        return;  // 不关闭，等用户处理纠错对
+      }
+    } catch(e) {
+      console.log('[TextOverlay] diff_corrections error:', e.message);
+    }
+  }
+
+  // 没有纠错对 → 直接关闭
+  _doClose();
+}
+
+function _showCorrPanel(pairs) {
+  _pendingCorrPairs = pairs;
+  const panel = document.getElementById('corrPanel');
+  document.getElementById('corrText').textContent = `检测到 ${pairs.length} 个疑似纠错对`;
+  document.getElementById('corrList').style.display = 'none';
+  document.getElementById('corrActions').style.display = 'none';
+  _renderCorrList();
+  panel.style.display = '';
+  // 通知 Python 调整面板高度
+  _send('resize_for_corr');
+}
+
+function _renderCorrList() {
+  const list = document.getElementById('corrList');
+  list.innerHTML = '';
+  _pendingCorrPairs.forEach((p, i) => {
+    const row = document.createElement('label');
+    row.className = 'corr-pair' + (p.recommended ? '' : ' corr-dim');
+    const sim = Math.round((p.pinyin_sim || 0) * 100);
+    row.innerHTML =
+      `<input type="checkbox" ${p.recommended ? 'checked' : ''} data-idx="${i}">` +
+      `<span class="corr-from">${_esc(p.from)}</span>` +
+      `<span class="corr-arrow">→</span>` +
+      `<span class="corr-to">${_esc(p.to)}</span>` +
+      (sim > 0 ? `<span class="corr-sim">${sim}%</span>` : '');
+    list.appendChild(row);
+  });
+}
+
+function _esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function _dismissCorr() {
+  document.getElementById('corrPanel').style.display = 'none';
+  _pendingCorrPairs = [];
+  _doClose();
+}
+
+function _toggleCorrList() {
+  const list = document.getElementById('corrList');
+  const actions = document.getElementById('corrActions');
+  const show = list.style.display === 'none';
+  list.style.display = show ? '' : 'none';
+  actions.style.display = show ? '' : 'none';
+}
+
+async function _addSelectedCorr() {
+  const cbs = document.querySelectorAll('#corrList input[type=checkbox]:checked');
+  const selected = [];
+  cbs.forEach(cb => {
+    const p = _pendingCorrPairs[parseInt(cb.dataset.idx)];
+    if (p) selected.push({ from: p.from, to: p.to });
+  });
+  if (selected.length > 0) {
+    try {
+      await fetch('/api/hotwords/add_corrections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ corrections: selected }),
+      });
+    } catch(e) {
+      console.log('[TextOverlay] add corrections error:', e.message);
+    }
+  }
+  _dismissCorr();
+}
+
+document.getElementById('corrToggle').addEventListener('click', _toggleCorrList);
+document.getElementById('corrDismiss').addEventListener('click', _dismissCorr);
+document.getElementById('corrDismiss2').addEventListener('click', _dismissCorr);
+document.getElementById('corrAdd').addEventListener('click', _addSelectedCorr);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') _isRecording ? _doCancel() : _doClose();
+});
+</script>
+</body>
+</html>
