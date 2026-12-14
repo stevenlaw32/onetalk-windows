@@ -1,5 +1,10 @@
 import ctypes
+import os
+import shutil
+import subprocess
 import threading
+import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -20,7 +25,10 @@ from onetalk.platform_win.power_monitor import (
     WM_POWERBROADCAST,
     PowerMonitor,
 )
-from onetalk.platform_win.single_instance import SingleInstance
+from onetalk.platform_win.single_instance import (
+    SingleInstance,
+    wait_for_peer_processes_exit,
+)
 
 
 def test_parse_default_hotkey():
@@ -628,6 +636,40 @@ def test_single_instance_shutdown_is_handled_by_primary():
     finally:
         second.close()
         first.close()
+
+
+def _peer_executable(tmp_path):
+    peer_exe = tmp_path / "onetalk-peer.exe"
+    shutil.copyfile(Path(os.environ["SystemRoot"]) / "System32" / "PING.EXE", peer_exe)
+    return peer_exe
+
+
+def test_wait_for_peer_processes_exit_waits_for_same_executable(tmp_path):
+    peer_exe = _peer_executable(tmp_path)
+    peer = subprocess.Popen(
+        [str(peer_exe), "-n", "3", "127.0.0.1"], stdout=subprocess.DEVNULL
+    )
+    try:
+        time.sleep(0.3)
+        assert wait_for_peer_processes_exit(str(peer_exe), timeout=15) is True
+        assert peer.poll() is not None
+    finally:
+        peer.kill()
+        peer.wait()
+
+
+def test_wait_for_peer_processes_exit_times_out_while_peer_runs(tmp_path):
+    peer_exe = _peer_executable(tmp_path)
+    peer = subprocess.Popen(
+        [str(peer_exe), "-n", "30", "127.0.0.1"], stdout=subprocess.DEVNULL
+    )
+    try:
+        time.sleep(0.3)
+        assert wait_for_peer_processes_exit(str(peer_exe), timeout=0.2) is False
+        assert peer.poll() is None
+    finally:
+        peer.kill()
+        peer.wait()
 
 
 def test_power_monitor_dispatches_suspend_and_resume(monkeypatch):

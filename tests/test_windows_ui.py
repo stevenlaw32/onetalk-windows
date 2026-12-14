@@ -142,6 +142,7 @@ def test_installer_requests_controlled_exit_before_cover_install():
     assert "--shutdown-for-update" in installer
     assert "CheckForMutexes('Local\\OneTalk.Windows.Desktop')" in installer
     assert '"--shutdown-for-update" in sys.argv' in desktop
+    assert "wait_for_peer_processes_exit(sys.executable" in desktop
     assert "Start-Process -FilePath $InstalledExe" in acceptance
     assert "$CoverProcess.WaitForExit(15000)" in acceptance
 

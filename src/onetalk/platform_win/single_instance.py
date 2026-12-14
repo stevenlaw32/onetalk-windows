@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import ctypes
+import os
 import threading
+import time
 from ctypes import wintypes
 
 import win32con
@@ -22,6 +24,70 @@ kernel32.SetEvent.argtypes = [wintypes.HANDLE]
 kernel32.SetEvent.restype = wintypes.BOOL
 kernel32.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
 kernel32.WaitForSingleObject.restype = wintypes.DWORD
+kernel32.K32EnumProcesses.argtypes = [ctypes.POINTER(wintypes.DWORD), wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
+kernel32.K32EnumProcesses.restype = wintypes.BOOL
+kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+kernel32.OpenProcess.restype = wintypes.HANDLE
+kernel32.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)]
+kernel32.QueryFullProcessImageNameW.restype = wintypes.BOOL
+
+SYNCHRONIZE = 0x00100000
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+
+
+def _process_ids() -> list[int]:
+    size = 1024
+    while True:
+        buffer = (wintypes.DWORD * size)()
+        returned = wintypes.DWORD()
+        if not kernel32.K32EnumProcesses(buffer, ctypes.sizeof(buffer), ctypes.byref(returned)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        count = returned.value // ctypes.sizeof(wintypes.DWORD)
+        if count < size:
+            return list(buffer[:count])
+        size *= 2
+
+
+def _process_image(handle) -> str:
+    length = wintypes.DWORD(32768)
+    buffer = ctypes.create_unicode_buffer(length.value)
+    if not kernel32.QueryFullProcessImageNameW(handle, 0, buffer, ctypes.byref(length)):
+        return ""
+    return buffer.value
+
+
+def wait_for_peer_processes_exit(executable: str, timeout: float) -> bool:
+    """Wait until no other process runs from ``executable``.
+
+    The primary releases its mutex before Python and WebView teardown finish,
+    so an installer that only watches the mutex can still find files in use.
+    """
+    target = os.path.normcase(os.path.abspath(executable))
+    own_pid = os.getpid()
+    deadline = time.monotonic() + max(0.0, timeout)
+    handles = []
+    try:
+        for pid in _process_ids():
+            if pid in (0, own_pid):
+                continue
+            handle = kernel32.OpenProcess(
+                SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid
+            )
+            if not handle:
+                continue
+            image = _process_image(handle)
+            if image and os.path.normcase(os.path.abspath(image)) == target:
+                handles.append(handle)
+            else:
+                kernel32.CloseHandle(handle)
+        for handle in handles:
+            remaining_ms = max(0, int((deadline - time.monotonic()) * 1000))
+            if kernel32.WaitForSingleObject(handle, remaining_ms) != WAIT_OBJECT_0:
+                return False
+        return True
+    finally:
+        for handle in handles:
+            kernel32.CloseHandle(handle)
 
 
 class SingleInstance:

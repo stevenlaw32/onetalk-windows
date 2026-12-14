@@ -756,7 +756,10 @@ def find_free_port(preferred=18765):
 
 def main():
     global _api_instance
-    from onetalk.platform_win.single_instance import SingleInstance
+    from onetalk.platform_win.single_instance import (
+        SingleInstance,
+        wait_for_peer_processes_exit,
+    )
     from onetalk.platform_win.windowing import set_process_dpi_awareness
 
     set_process_dpi_awareness()
@@ -765,6 +768,10 @@ def main():
         if not single_instance.is_primary:
             single_instance.request_existing_shutdown()
         single_instance.close()
+        # The installer replaces files next; return only once the old
+        # process has fully exited, not merely released the mutex.
+        if getattr(sys, "frozen", False):
+            wait_for_peer_processes_exit(sys.executable, timeout=20)
         return
     if not single_instance.is_primary:
         single_instance.activate_existing()
