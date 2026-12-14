@@ -6,6 +6,7 @@
 """
 import json
 import time
+from pathlib import Path
 
 import pytest
 
@@ -673,3 +674,41 @@ def test_s27_stale_llm_result_has_no_profile_side_effects(sio_env, monkeypatch):
 
     assert response.status_code == 409
     assert calls == []
+
+
+def test_recording_credential_gate_checks_every_required_provider_field_and_allows_retry(
+    sio_env, monkeypatch
+):
+    from onetalk.desktop import _asr_credentials_ready
+
+    app_mod, _client = sio_env
+    credentials = {}
+    monkeypatch.setattr(
+        app_mod, "get_provider_credentials", lambda _provider_id: credentials
+    )
+
+    assert _asr_credentials_ready("aliyun") is False
+    credentials["api_key"] = "configured"
+    assert _asr_credentials_ready("aliyun") is True
+
+    credentials.clear()
+    assert _asr_credentials_ready("tencent") is False
+    credentials.update(
+        app_id="configured", secret_id="configured", secret_key="configured"
+    )
+    assert _asr_credentials_ready("tencent") is True
+
+
+def test_recording_credential_gate_precedes_state_claim_and_microphone_open():
+    source = (
+        Path(__file__).parents[1] / "src" / "onetalk" / "desktop.py"
+    ).read_text(encoding="utf-8")
+    recording_start = source[
+        source.index("    def _recording_start(source=\"hotkey\"):"):
+        source.index("    def _recording_finalize(")
+    ]
+
+    gate = recording_start.index("and not _asr_credentials_ready(_pp):")
+    assert gate < recording_start.index("_recording_generation += 1")
+    assert gate < recording_start.index("api._audio_owner_generation = run.generation")
+    assert gate < recording_start.index("audio_capture.begin_recording(")
