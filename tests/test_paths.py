@@ -38,8 +38,8 @@ def test_ensure_app_dirs(monkeypatch, tmp_path):
 
 
 def test_resource_path_in_development():
-    assert resource_path("docs", "PRODUCT_SPEC.md").is_file()
-    assert resource_path("docs", "PRODUCT_SPEC.md") == Path(resource_path("docs")) / "PRODUCT_SPEC.md"
+    assert resource_path("README.md").is_file()
+    assert resource_path("README.md") == Path(resource_path()) / "README.md"
 
 
 def test_package_resource_path_in_development():

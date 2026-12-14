@@ -65,6 +65,19 @@ def _recording_run_matches(
     return current_run is expected_run or (allow_finished and current_run is None)
 
 
+def _asr_credentials_ready(provider_id: str) -> bool:
+    """Return whether the configured primary ASR provider has every required credential."""
+    from onetalk.web.backend import get_provider_credentials
+    from onetalk.core.asr_providers import get_provider
+
+    provider = get_provider(provider_id)
+    credentials = get_provider_credentials(provider_id)
+    return all(
+        credentials.get(field["key"])
+        for field in provider.credential_fields()
+    )
+
+
 def _get_processing_effect() -> int:
     """读取配置中选定的悬浮球处理特效（2-4），缺失/非法值回退 2"""
     try:
@@ -1097,6 +1110,13 @@ def main():
 
             (_pp, _pm), (_sp, _sm) = get_configured_asr_channels()
             print(f"[DBG-HK] global models: primary={_pp}/{_pm}, secondary={_sp}/{_sm}", flush=True)
+            if not (
+                os.environ.get("ONETALK_ACCEPTANCE") == "1"
+                and os.environ.get("ONETALK_ACCEPTANCE_FAKE_SERVICES") == "1"
+            ) and not _asr_credentials_ready(_pp):
+                message = "未接入语音识别服务，请先在设置中填写并保存语音服务凭证。"
+                _show_recording_error(message, str(source))
+                return False
             with _sessions_lock:
                 session_keys = list(active_sessions)
             print(f"[DBG-HK] existing active_sessions keys={session_keys}", flush=True)
