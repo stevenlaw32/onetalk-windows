@@ -1001,6 +1001,17 @@ def main():
                 api._last_recording_error = "上一段语音仍在识别和整理，请稍候"
                 _show_recording_error(api._last_recording_error, str(source))
                 return False
+            from onetalk.web.backend import get_configured_asr_channels
+
+            (_pp, _pm), (_sp, _sm) = get_configured_asr_channels()
+            print(f"[DBG-HK] global models: primary={_pp}/{_pm}, secondary={_sp}/{_sm}", flush=True)
+            if not (
+                os.environ.get("ONETALK_ACCEPTANCE") == "1"
+                and os.environ.get("ONETALK_ACCEPTANCE_FAKE_SERVICES") == "1"
+            ) and not _asr_credentials_ready(_pp):
+                message = "未接入语音识别服务，请先在设置中填写并保存语音服务凭证。"
+                _show_recording_error(message, str(source))
+                return False
             _recording_generation += 1
             sid = f"desktop-{_recording_generation}"
             from onetalk.web.backend import _load_app_config
@@ -1108,15 +1119,6 @@ def main():
             _use_itn   = _acfg.get('use_itn', True)
             print(f"[DBG-HK] cfg: bilingual={_bilingual}, dual_pass={_dual_pass}, use_itn={_use_itn}", flush=True)
 
-            (_pp, _pm), (_sp, _sm) = get_configured_asr_channels()
-            print(f"[DBG-HK] global models: primary={_pp}/{_pm}, secondary={_sp}/{_sm}", flush=True)
-            if not (
-                os.environ.get("ONETALK_ACCEPTANCE") == "1"
-                and os.environ.get("ONETALK_ACCEPTANCE_FAKE_SERVICES") == "1"
-            ) and not _asr_credentials_ready(_pp):
-                message = "未接入语音识别服务，请先在设置中填写并保存语音服务凭证。"
-                _show_recording_error(message, str(source))
-                return False
             with _sessions_lock:
                 session_keys = list(active_sessions)
             print(f"[DBG-HK] existing active_sessions keys={session_keys}", flush=True)
